@@ -1,4 +1,4 @@
-package com.itheima.cold.common.netty.entity;
+package com.itxinfei.coldchain.common.netty.entity;
 
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;

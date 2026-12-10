@@ -1,9 +1,9 @@
-package com.itheima.cold.jobs.utils;
+package com.itxinfei.coldchain.jobs.utils;
 
-import com.itheima.cold.common.job.entity.ScheduleJobEntity;
-import com.itheima.cold.common.job.entity.ScheduleJobLogEntity;
-import com.itheima.cold.common.utils.SpringContextUtils;
-import com.itheima.cold.jobs.service.ScheduleJobLogService;
+import com.itxinfei.coldchain.common.job.entity.ScheduleJobEntity;
+import com.itxinfei.coldchain.common.job.entity.ScheduleJobLogEntity;
+import com.itxinfei.coldchain.common.utils.SpringContextUtils;
+import com.itxinfei.coldchain.jobs.service.ScheduleJobLogService;
 import org.apache.commons.lang.StringUtils;
 import org.quartz.JobExecutionContext;
 import org.quartz.JobExecutionException;

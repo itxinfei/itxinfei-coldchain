@@ -1,9 +1,9 @@
-package com.itheima.cold.druid.controller;
+package com.itxinfei.coldchain.druid.controller;
 
 import java.util.*;
 
-import com.itheima.cold.common.utils.Result;
-import com.itheima.cold.druid.service.DruidService;
+import com.itxinfei.coldchain.common.utils.Result;
+import com.itxinfei.coldchain.druid.service.DruidService;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

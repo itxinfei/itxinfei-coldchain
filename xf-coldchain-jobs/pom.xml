@@ -3,18 +3,18 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
-        <groupId>com.itheima</groupId>
-        <artifactId>cold-parent</artifactId>
+        <groupId>com.itxinfei</groupId>
+        <artifactId>xf-coldchain</artifactId>
         <version>1.0-SNAPSHOT</version>
     </parent>
-    <groupId>com.itheima</groupId>
-    <artifactId>cold-jobs</artifactId>
+    <groupId>com.itxinfei</groupId>
+    <artifactId>xf-coldchain-jobs</artifactId>
     <version>1.0-SNAPSHOT</version>
     <name>cold-jobs</name>
     <description>分布式任务</description>
 
     <properties>
-        <java.version>1.8</java.version>
+        <java.version>25</java.version>
         <mybatisplus.version>3.1.2</mybatisplus.version>
     </properties>
 
@@ -29,8 +29,8 @@
             <scope>test</scope>
         </dependency>
         <dependency>
-            <groupId>com.itheima</groupId>
-            <artifactId>cold-common</artifactId>
+            <groupId>com.itxinfei</groupId>
+            <artifactId>xf-coldchain-common</artifactId>
             <version>1.0-SNAPSHOT</version>
         </dependency>
         <dependency>
@@ -54,8 +54,9 @@
             </exclusions>
         </dependency>
         <dependency>
-            <groupId>mysql</groupId>
-            <artifactId>mysql-connector-java</artifactId>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+            <version>26.10.0</version>
             <scope>runtime</scope>
         </dependency>
         <dependency>

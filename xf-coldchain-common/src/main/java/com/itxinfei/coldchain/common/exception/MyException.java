@@ -1,4 +1,4 @@
-package com.itheima.cold.common.exception;
+package com.itxinfei.coldchain.common.exception;
 
 import lombok.Data;
 

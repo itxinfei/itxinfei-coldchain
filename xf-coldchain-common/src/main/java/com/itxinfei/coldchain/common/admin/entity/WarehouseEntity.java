@@ -1,4 +1,4 @@
-package com.itheima.cold.common.admin.entity;
+package com.itxinfei.coldchain.common.admin.entity;
 
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;

@@ -1,10 +1,10 @@
-package com.itheima.cold.user.controller;
+package com.itxinfei.coldchain.user.controller;
 
-import com.itheima.cold.common.utils.Result;
-import com.itheima.cold.common.user.entity.SysLoginForm;
-import com.itheima.cold.common.user.entity.SysUserEntity;
-import com.itheima.cold.user.service.SysUserService;
-import com.itheima.cold.user.service.SysUserTokenService;
+import com.itxinfei.coldchain.common.utils.Result;
+import com.itxinfei.coldchain.common.user.entity.SysLoginForm;
+import com.itxinfei.coldchain.common.user.entity.SysUserEntity;
+import com.itxinfei.coldchain.user.service.SysUserService;
+import com.itxinfei.coldchain.user.service.SysUserTokenService;
 import org.apache.shiro.crypto.hash.Sha256Hash;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;

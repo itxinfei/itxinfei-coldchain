@@ -1,7 +1,7 @@
-package com.itheima.cold.admin.controller;
+package com.itxinfei.coldchain.admin.controller;
 
-import com.itheima.cold.common.utils.Result;
-import com.itheima.cold.common.admin.entity.OperationLog;
+import com.itxinfei.coldchain.common.utils.Result;
+import com.itxinfei.coldchain.common.admin.entity.OperationLog;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;

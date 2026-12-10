@@ -1,4 +1,4 @@
-package com.itheima.cold.gateway.common;
+package com.itxinfei.coldchain.gateway.common;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

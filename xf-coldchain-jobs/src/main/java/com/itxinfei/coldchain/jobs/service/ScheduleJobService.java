@@ -1,8 +1,8 @@
-package com.itheima.cold.jobs.service;
+package com.itxinfei.coldchain.jobs.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.itheima.cold.common.job.entity.ScheduleJobEntity;
-import com.itheima.cold.common.utils.PageUtils;
+import com.itxinfei.coldchain.common.job.entity.ScheduleJobEntity;
+import com.itxinfei.coldchain.common.utils.PageUtils;
 
 import java.util.Map;
 

@@ -1,6 +1,6 @@
-package com.itheima.cold.druid.service;
+package com.itxinfei.coldchain.druid.service;
 
-import com.itheima.cold.common.utils.Result;
+import com.itxinfei.coldchain.common.utils.Result;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.Map;

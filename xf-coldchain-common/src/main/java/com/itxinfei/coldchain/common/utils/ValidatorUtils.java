@@ -1,10 +1,10 @@
-package com.itheima.cold.common.utils;
+package com.itxinfei.coldchain.common.utils;
 
-import com.itheima.cold.common.exception.MyException;
+import com.itxinfei.coldchain.common.exception.MyException;
 
-import javax.validation.ConstraintViolation;
-import javax.validation.Validation;
-import javax.validation.Validator;
+import jakarta.validation.ConstraintViolation;
+import jakarta.validation.Validation;
+import jakarta.validation.Validator;
 import java.util.Set;
 
 /**

@@ -1,6 +1,6 @@
-package com.itheima.cold.netty;
+package com.itxinfei.coldchain.netty;
 
-import com.itheima.cold.netty.service.*;
+import com.itxinfei.coldchain.netty.service.*;
 import io.netty.bootstrap.ServerBootstrap;
 import io.netty.channel.ChannelFuture;
 import io.netty.channel.ChannelInitializer;

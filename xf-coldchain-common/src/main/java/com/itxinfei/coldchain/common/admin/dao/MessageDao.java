@@ -1,7 +1,7 @@
-package com.itheima.cold.common.admin.dao;
+package com.itxinfei.coldchain.common.admin.dao;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import com.itheima.cold.common.netty.entity.MessageEntity;
+import com.itxinfei.coldchain.common.netty.entity.MessageEntity;
 import org.apache.ibatis.annotations.Mapper;
 
 @Mapper

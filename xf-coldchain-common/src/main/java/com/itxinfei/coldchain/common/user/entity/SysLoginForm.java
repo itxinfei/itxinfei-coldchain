@@ -1,4 +1,4 @@
-package com.itheima.cold.common.user.entity;
+package com.itxinfei.coldchain.common.user.entity;
 
 import lombok.Data;
 

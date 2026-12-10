@@ -3,18 +3,18 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
-        <groupId>com.itheima</groupId>
-        <artifactId>cold-parent</artifactId>
+        <groupId>com.itxinfei</groupId>
+        <artifactId>xf-coldchain</artifactId>
         <version>1.0-SNAPSHOT</version>
     </parent>
-    <groupId>com.itheima</groupId>
-    <artifactId>cold-eureka</artifactId>
+    <groupId>com.itxinfei</groupId>
+    <artifactId>xf-coldchain-eureka</artifactId>
     <version>1.0-SNAPSHOT</version>
     <name>cold-eureka</name>
     <description>注册中心</description>
 
     <properties>
-        <java.version>1.8</java.version>
+        <java.version>25</java.version>
         <spring-cloud.version>Greenwich.SR2</spring-cloud.version>
     </properties>
 

@@ -1,6 +1,6 @@
-package com.itheima.cold.flink;
+package com.itxinfei.coldchain.flink;
 
-import com.itheima.cold.common.netty.entity.MessageEntity;
+import com.itxinfei.coldchain.common.netty.entity.MessageEntity;
 import org.apache.flink.configuration.Configuration;
 import org.apache.flink.streaming.api.functions.sink.RichSinkFunction;
 

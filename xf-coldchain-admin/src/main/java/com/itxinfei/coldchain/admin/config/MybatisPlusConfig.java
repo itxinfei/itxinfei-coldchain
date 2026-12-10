@@ -1,4 +1,4 @@
-package com.itheima.cold.admin.config;
+package com.itxinfei.coldchain.admin.config;
 
 import com.baomidou.mybatisplus.extension.plugins.PaginationInterceptor;
 import org.springframework.context.annotation.Bean;

@@ -1,11 +1,11 @@
-package com.itheima.cold.user.service.impl;
+package com.itxinfei.coldchain.user.service.impl;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.itheima.cold.common.utils.Result;
-import com.itheima.cold.common.utils.TokenGenerator;
-import com.itheima.cold.common.user.dao.SysUserTokenDao;
-import com.itheima.cold.common.user.entity.SysUserTokenEntity;
-import com.itheima.cold.user.service.SysUserTokenService;
+import com.itxinfei.coldchain.common.utils.Result;
+import com.itxinfei.coldchain.common.utils.TokenGenerator;
+import com.itxinfei.coldchain.common.user.dao.SysUserTokenDao;
+import com.itxinfei.coldchain.common.user.entity.SysUserTokenEntity;
+import com.itxinfei.coldchain.user.service.SysUserTokenService;
 import org.springframework.stereotype.Service;
 import java.util.Date;
 

@@ -1,4 +1,4 @@
-package com.itheima.cold.jobs.config;
+package com.itxinfei.coldchain.jobs.config;
 
 import com.baomidou.mybatisplus.extension.plugins.PaginationInterceptor;
 import org.springframework.context.annotation.Bean;

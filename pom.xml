@@ -5,27 +5,54 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>2.1.7.RELEASE</version>
+        <version>4.0.10</version>
         <relativePath/>
     </parent>
-    <!--我的学习项目————码云：https://gitee.com/itxinfei-->
-    <groupId>com.itheima</groupId>
-    <artifactId>cold-parent</artifactId>
+    <!-- 心飞冷链（原：冰眼冷链 学习项目） -->
+    <groupId>com.itxinfei</groupId>
+    <artifactId>xf-coldchain</artifactId>
     <version>1.0-SNAPSHOT</version>
     <packaging>pom</packaging>
-    <name>cold-parent</name>
-    <description>冰眼冷链</description>
+    <name>xf-coldchain</name>
+    <description>心飞冷链</description>
+    <properties>
+        <java.version>25</java.version>
+        <spring-cloud.version>2025.1.5</spring-cloud.version>
+    </properties>
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework.cloud</groupId>
+                <artifactId>spring-cloud-dependencies</artifactId>
+                <version>${spring-cloud.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <!-- JDK 23+ 默认不再隐式运行注解处理器，必须显式开启，否则 Lombok 失效 -->
+                    <proc>full</proc>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
     <!--子模块-->
     <modules>
-        <module>cold-admin</module>
-        <module>cold-common</module>
-        <module>cold-druid</module>
-        <module>cold-eureka</module>
-        <module>cold-flink</module>
-        <module>cold-gateway</module>
-        <module>cold-jobs</module>
-        <module>cold-monitor</module>
-        <module>cold-netty</module>
-        <module>cold-user</module>
+        <module>xf-coldchain-admin</module>
+        <module>xf-coldchain-common</module>
+        <module>xf-coldchain-druid</module>
+        <module>xf-coldchain-eureka</module>
+        <module>xf-coldchain-flink</module>
+        <module>xf-coldchain-gateway</module>
+        <module>xf-coldchain-jobs</module>
+        <module>xf-coldchain-monitor</module>
+        <module>xf-coldchain-netty</module>
+        <module>xf-coldchain-user</module>
     </modules>
 </project>

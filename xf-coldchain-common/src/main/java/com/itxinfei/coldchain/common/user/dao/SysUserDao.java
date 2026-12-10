@@ -1,7 +1,7 @@
-package com.itheima.cold.common.user.dao;
+package com.itxinfei.coldchain.common.user.dao;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import com.itheima.cold.common.user.entity.SysUserEntity;
+import com.itxinfei.coldchain.common.user.entity.SysUserEntity;
 import org.apache.ibatis.annotations.Mapper;
 
 /**

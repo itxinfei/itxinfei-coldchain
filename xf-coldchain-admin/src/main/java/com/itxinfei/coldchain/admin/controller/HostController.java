@@ -1,12 +1,12 @@
-package com.itheima.cold.admin.controller;
+package com.itxinfei.coldchain.admin.controller;
 
-import com.itheima.cold.admin.service.HostService;
-import com.itheima.cold.common.admin.entity.HostEntity;
-import com.itheima.cold.common.utils.PageUtils;
-import com.itheima.cold.common.utils.Result;
+import com.itxinfei.coldchain.admin.service.HostService;
+import com.itxinfei.coldchain.common.admin.entity.HostEntity;
+import com.itxinfei.coldchain.common.utils.PageUtils;
+import com.itxinfei.coldchain.common.utils.Result;
 import org.springframework.web.bind.annotation.*;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import java.util.Map;
 import java.util.UUID;
 

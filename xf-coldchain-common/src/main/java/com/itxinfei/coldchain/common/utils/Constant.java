@@ -1,4 +1,4 @@
-package com.itheima.cold.common.utils;
+package com.itxinfei.coldchain.common.utils;
 
 /**
  * 常量

@@ -1,10 +1,10 @@
-package com.itheima.cold.jobs.controller;
+package com.itxinfei.coldchain.jobs.controller;
 
-import com.itheima.cold.common.job.entity.ScheduleJobEntity;
-import com.itheima.cold.common.utils.PageUtils;
-import com.itheima.cold.common.utils.Result;
-import com.itheima.cold.common.utils.ValidatorUtils;
-import com.itheima.cold.jobs.service.ScheduleJobService;
+import com.itxinfei.coldchain.common.job.entity.ScheduleJobEntity;
+import com.itxinfei.coldchain.common.utils.PageUtils;
+import com.itxinfei.coldchain.common.utils.Result;
+import com.itxinfei.coldchain.common.utils.ValidatorUtils;
+import com.itxinfei.coldchain.jobs.service.ScheduleJobService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 

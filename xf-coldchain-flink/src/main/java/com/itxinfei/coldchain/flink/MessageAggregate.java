@@ -1,12 +1,12 @@
-package com.itheima.cold.flink;
+package com.itxinfei.coldchain.flink;
 
-import com.itheima.cold.common.admin.entity.MeterEntity;
-import com.itheima.cold.common.netty.entity.MessageEntity;
-import com.itheima.cold.common.utils.JedisUtil;
-import com.itheima.cold.common.utils.SerializeUtil;
+import com.itxinfei.coldchain.common.admin.entity.MeterEntity;
+import com.itxinfei.coldchain.common.netty.entity.MessageEntity;
+import com.itxinfei.coldchain.common.utils.JedisUtil;
+import com.itxinfei.coldchain.common.utils.SerializeUtil;
 import org.apache.flink.api.common.functions.MapFunction;
 import redis.clients.jedis.Jedis;
-import redis.clients.util.SafeEncoder;
+import redis.clients.jedis.util.SafeEncoder;
 
 /**
  *

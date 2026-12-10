@@ -1,4 +1,4 @@
-package com.itheima.cold.common.utils;
+package com.itxinfei.coldchain.common.utils;
 
 import org.springframework.beans.BeansException;
 import org.springframework.context.ApplicationContext;

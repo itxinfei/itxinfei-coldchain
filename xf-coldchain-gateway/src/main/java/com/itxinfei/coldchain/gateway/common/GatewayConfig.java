@@ -1,4 +1,4 @@
-package com.itheima.cold.gateway.common;
+package com.itxinfei.coldchain.gateway.common;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

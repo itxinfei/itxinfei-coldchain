@@ -1,4 +1,4 @@
-package com.itheima.cold.jobs;
+package com.itxinfei.coldchain.jobs;
 
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -7,7 +7,7 @@ import org.springframework.test.context.junit4.SpringRunner;
 
 @RunWith(SpringRunner.class)
 @SpringBootTest
-public class JobsApplicationTests {
+public class XinfeiJobsApplicationTests {
 
 	@Test
 	public void contextLoads() {

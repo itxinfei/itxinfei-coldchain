@@ -4,12 +4,12 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
-        <groupId>com.itheima</groupId>
-        <artifactId>cold-parent</artifactId>
+        <groupId>com.itxinfei</groupId>
+        <artifactId>xf-coldchain</artifactId>
         <version>1.0-SNAPSHOT</version>
     </parent>
-    <groupId>com.itheima</groupId>
-    <artifactId>cold-common</artifactId>
+    <groupId>com.itxinfei</groupId>
+    <artifactId>xf-coldchain-common</artifactId>
     <version>1.0-SNAPSHOT</version>
 
     <properties>
@@ -17,7 +17,7 @@
         <commons.lang.version>2.6</commons.lang.version>
         <commons.io.version>2.5</commons.io.version>
         <mybatisplus.version>3.0.7.1</mybatisplus.version>
-        <lombok.version>1.18.4</lombok.version>
+        <lombok.version>1.18.48</lombok.version>
         <joda.time.version>2.9.9</joda.time.version>
         <qcloud.cos.version>4.4</qcloud.cos.version>
         <fastjson.version>1.2.47</fastjson.version>
@@ -33,7 +33,11 @@
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-aop</artifactId>
+            <artifactId>spring-boot-starter-aspectj</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
         </dependency>
         <dependency>
             <groupId>org.springframework</groupId>

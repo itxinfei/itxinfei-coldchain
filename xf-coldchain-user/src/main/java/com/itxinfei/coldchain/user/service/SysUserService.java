@@ -1,7 +1,7 @@
-package com.itheima.cold.user.service;
+package com.itxinfei.coldchain.user.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.itheima.cold.common.user.entity.SysUserEntity;
+import com.itxinfei.coldchain.common.user.entity.SysUserEntity;
 
 
 /**

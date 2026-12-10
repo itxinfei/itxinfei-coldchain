@@ -1,4 +1,4 @@
-package com.itheima.cold.jobs.config;
+package com.itxinfei.coldchain.jobs.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

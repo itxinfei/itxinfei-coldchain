@@ -1,9 +1,9 @@
-package com.itheima.com.itheima.cold.monitor.controller;
+package com.itxinfei.coldchain.monitor.controller;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
-import com.itheima.cold.common.netty.entity.MessageEntity;
-import com.itheima.cold.common.utils.Result;
-import com.itheima.com.itheima.cold.monitor.service.MessageService;
+import com.itxinfei.coldchain.common.netty.entity.MessageEntity;
+import com.itxinfei.coldchain.common.utils.Result;
+import com.itxinfei.coldchain.monitor.service.MessageService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;

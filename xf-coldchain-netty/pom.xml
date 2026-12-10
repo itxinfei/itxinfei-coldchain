@@ -3,20 +3,20 @@
 	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
 	<parent>
-		<groupId>com.itheima</groupId>
-		<artifactId>cold-parent</artifactId>
+		<groupId>com.itxinfei</groupId>
+		<artifactId>xf-coldchain</artifactId>
 		<version>1.0-SNAPSHOT</version>
 	</parent>
-	<groupId>com.itheima</groupId>
-	<artifactId>cold-netty</artifactId>
+	<groupId>com.itxinfei</groupId>
+	<artifactId>xf-coldchain-netty</artifactId>
 	<version>1.0-SNAPSHOT</version>
 	<name>cold-netty</name>
 	<description>netty server</description>
 
 	<properties>
-		<java.version>1.8</java.version>
+		<java.version>25</java.version>
 		<spring-cloud.version>Greenwich.SR3</spring-cloud.version>
-		<lombok.version>1.18.4</lombok.version>
+		<lombok.version>1.18.48</lombok.version>
 		<mybatisplus.version>3.0.7.1</mybatisplus.version>
 		<fastjson.version>1.2.47</fastjson.version>
 	</properties>

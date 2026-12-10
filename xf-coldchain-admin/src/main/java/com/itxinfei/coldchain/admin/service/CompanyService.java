@@ -1,8 +1,8 @@
-package com.itheima.cold.admin.service;
+package com.itxinfei.coldchain.admin.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
-import com.itheima.cold.common.admin.entity.CompanyEntity;
-import com.itheima.cold.common.utils.PageUtils;
+import com.itxinfei.coldchain.common.admin.entity.CompanyEntity;
+import com.itxinfei.coldchain.common.utils.PageUtils;
 
 import java.util.Map;
 

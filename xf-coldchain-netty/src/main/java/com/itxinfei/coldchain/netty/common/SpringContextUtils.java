@@ -1,4 +1,4 @@
-package com.itheima.cold.netty.common;
+package com.itxinfei.coldchain.netty.common;
 
 import org.springframework.beans.BeansException;
 import org.springframework.context.ApplicationContext;

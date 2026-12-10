@@ -1,4 +1,4 @@
-package com.itheima.cold.netty.entity;
+package com.itxinfei.coldchain.netty.entity;
 
 import lombok.Data;
 

@@ -1,7 +1,7 @@
-package com.itheima.cold.flink;
+package com.itxinfei.coldchain.flink;
 
 import com.alibaba.fastjson.JSON;
-import com.itheima.cold.common.netty.entity.MessageEntity;
+import com.itxinfei.coldchain.common.netty.entity.MessageEntity;
 import org.apache.flink.api.common.functions.MapFunction;
 import org.apache.flink.api.common.restartstrategy.RestartStrategies;
 import org.apache.flink.streaming.api.datastream.DataStream;

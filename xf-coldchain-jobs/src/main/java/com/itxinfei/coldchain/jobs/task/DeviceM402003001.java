@@ -1,6 +1,6 @@
-package com.itheima.cold.jobs.task;
+package com.itxinfei.coldchain.jobs.task;
 
-import com.itheima.cold.jobs.utils.DeviceClientFactory;
+import com.itxinfei.coldchain.jobs.utils.DeviceClientFactory;
 import org.springframework.stereotype.Component;
 
 @Component("deviceM402003001")

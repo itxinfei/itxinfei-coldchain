@@ -1,9 +1,9 @@
-package com.itheima.cold.druid.service.impl;
+package com.itxinfei.coldchain.druid.service.impl;
 
-import com.itheima.cold.common.netty.entity.MessageEntity;
-import com.itheima.cold.common.utils.Result;
-import com.itheima.cold.druid.common.DruidHelper;
-import com.itheima.cold.druid.service.DruidService;
+import com.itxinfei.coldchain.common.netty.entity.MessageEntity;
+import com.itxinfei.coldchain.common.utils.Result;
+import com.itxinfei.coldchain.druid.common.DruidHelper;
+import com.itxinfei.coldchain.druid.service.DruidService;
 import org.springframework.stereotype.Service;
 
 import java.sql.*;

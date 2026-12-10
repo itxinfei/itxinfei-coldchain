@@ -1,9 +1,9 @@
-package com.itheima.cold.admin.controller;
+package com.itxinfei.coldchain.admin.controller;
 
-import com.itheima.cold.admin.service.WarehouseService;
-import com.itheima.cold.common.admin.entity.WarehouseEntity;
-import com.itheima.cold.common.utils.PageUtils;
-import com.itheima.cold.common.utils.Result;
+import com.itxinfei.coldchain.admin.service.WarehouseService;
+import com.itxinfei.coldchain.common.admin.entity.WarehouseEntity;
+import com.itxinfei.coldchain.common.utils.PageUtils;
+import com.itxinfei.coldchain.common.utils.Result;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 

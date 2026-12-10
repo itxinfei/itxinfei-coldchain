@@ -1,7 +1,7 @@
-package com.itheima.cold.common.job.dao;
+package com.itxinfei.coldchain.common.job.dao;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import com.itheima.cold.common.job.entity.ScheduleJobEntity;
+import com.itxinfei.coldchain.common.job.entity.ScheduleJobEntity;
 import org.apache.ibatis.annotations.Mapper;
 
 import java.util.Map;

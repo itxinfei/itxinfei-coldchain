@@ -1,8 +1,8 @@
-package com.itheima.cold.jobs.utils;
+package com.itxinfei.coldchain.jobs.utils;
 
-import com.itheima.cold.common.exception.MyException;
-import com.itheima.cold.common.job.entity.ScheduleJobEntity;
-import com.itheima.cold.common.utils.Constant;
+import com.itxinfei.coldchain.common.exception.MyException;
+import com.itxinfei.coldchain.common.job.entity.ScheduleJobEntity;
+import com.itxinfei.coldchain.common.utils.Constant;
 import org.quartz.*;
 
 /**

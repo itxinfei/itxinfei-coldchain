@@ -1,11 +1,11 @@
-package com.itheima.cold.admin.controller;
+package com.itxinfei.coldchain.admin.controller;
 
-import com.itheima.cold.admin.service.MeterService;
-import com.itheima.cold.common.admin.entity.MeterEntity;
-import com.itheima.cold.common.utils.JedisUtil;
-import com.itheima.cold.common.utils.PageUtils;
-import com.itheima.cold.common.utils.Result;
-import com.itheima.cold.common.utils.SerializeUtil;
+import com.itxinfei.coldchain.admin.service.MeterService;
+import com.itxinfei.coldchain.common.admin.entity.MeterEntity;
+import com.itxinfei.coldchain.common.utils.JedisUtil;
+import com.itxinfei.coldchain.common.utils.PageUtils;
+import com.itxinfei.coldchain.common.utils.Result;
+import com.itxinfei.coldchain.common.utils.SerializeUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 

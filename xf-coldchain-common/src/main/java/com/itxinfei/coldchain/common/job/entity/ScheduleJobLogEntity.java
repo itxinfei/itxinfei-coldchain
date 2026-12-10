@@ -1,4 +1,4 @@
-package com.itheima.cold.common.job.entity;
+package com.itxinfei.coldchain.common.job.entity;
 
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;

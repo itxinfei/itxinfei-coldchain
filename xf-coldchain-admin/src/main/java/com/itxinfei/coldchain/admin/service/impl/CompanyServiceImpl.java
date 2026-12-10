@@ -1,13 +1,13 @@
-package com.itheima.cold.admin.service.impl;
+package com.itxinfei.coldchain.admin.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.itheima.cold.admin.service.CompanyService;
-import com.itheima.cold.common.admin.dao.CompanyDao;
-import com.itheima.cold.common.admin.entity.CompanyEntity;
-import com.itheima.cold.common.utils.PageUtils;
+import com.itxinfei.coldchain.admin.service.CompanyService;
+import com.itxinfei.coldchain.common.admin.dao.CompanyDao;
+import com.itxinfei.coldchain.common.admin.entity.CompanyEntity;
+import com.itxinfei.coldchain.common.utils.PageUtils;
 import org.springframework.stereotype.Service;
 
 import java.util.Map;

@@ -1,4 +1,4 @@
-package com.itheima.cold.common.utils;
+package com.itxinfei.coldchain.common.utils;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import lombok.Data;

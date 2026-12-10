@@ -1,4 +1,4 @@
-package com.itheima.cold.druid.common;
+package com.itxinfei.coldchain.druid.common;
 
 import java.sql.*;
 import java.util.Properties;
