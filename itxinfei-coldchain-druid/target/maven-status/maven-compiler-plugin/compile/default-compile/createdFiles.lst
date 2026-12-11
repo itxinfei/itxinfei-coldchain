@@ -1,5 +1,0 @@
-com\itxinfei\XinfeiDruidApplication.class
-com\itxinfei\coldchain\druid\service\impl\DruidServiceImpl.class
-com\itxinfei\coldchain\druid\controller\DruidController.class
-com\itxinfei\coldchain\druid\service\DruidService.class
-com\itxinfei\coldchain\druid\common\DruidHelper.class

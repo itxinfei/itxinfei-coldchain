@@ -10,10 +10,10 @@
     </parent>
     <!-- 心飞冷链（原：冰眼冷链 学习项目） -->
     <groupId>com.itxinfei</groupId>
-    <artifactId>xf-coldchain</artifactId>
+    <artifactId>itxinfei-coldchain</artifactId>
     <version>1.0-SNAPSHOT</version>
     <packaging>pom</packaging>
-    <name>xf-coldchain</name>
+    <name>itxinfei-coldchain</name>
     <description>心飞冷链</description>
     <properties>
         <java.version>25</java.version>
