@@ -19,7 +19,7 @@ public class ScheduleConfig {
         factory.setDataSource(dataSource);
         //quartz参数
         Properties prop = new Properties();
-        prop.put("org.quartz.scheduler.instanceName", "ItcastScheduler");
+        prop.put("org.quartz.scheduler.instanceName", "ItxinfeiScheduler");
         prop.put("org.quartz.scheduler.instanceId", "AUTO");
         //线程池配置
         prop.put("org.quartz.threadPool.class", "org.quartz.simpl.SimpleThreadPool");
@@ -35,7 +35,7 @@ public class ScheduleConfig {
         prop.put("org.quartz.jobStore.tablePrefix", "QRTZ_");
         prop.put("org.quartz.jobStore.selectWithLockSQL", "SELECT * FROM {0}LOCKS UPDLOCK WHERE LOCK_NAME = ?");
         factory.setQuartzProperties(prop);
-        factory.setSchedulerName("ItcastScheduler");
+        factory.setSchedulerName("ItxinfeiScheduler");
         //延时启动
         factory.setStartupDelay(30);
         factory.setApplicationContextSchedulerContextKey("applicationContextKey");
