@@ -2,7 +2,7 @@ eureka:
   client:
     service-url:
       defaultZone: http://localhost:8001/eureka
-      #defaultZone: http://eureka.itheima.com:8001/eureka
+      #defaultZone: http://eureka.itxinfei.com:8001/eureka
 spring:
   redis:
     open: true  # 是否开启redis缓存  true开启   false关闭

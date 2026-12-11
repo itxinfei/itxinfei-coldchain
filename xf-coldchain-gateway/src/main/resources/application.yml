@@ -15,7 +15,7 @@ eureka:
 
 spring:
   application:
-    name: cold-gateway
+    name: xf-coldchain-gateway
 
   cloud:
     gateway:

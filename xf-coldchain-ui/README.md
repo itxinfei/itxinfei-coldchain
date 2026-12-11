@@ -12,9 +12,9 @@ npm run build
 
 ## 相关信息
 
- - git http://git.itcast.cn/development/project-coldChain-java-vue-ts.git
+ - git 
  
- - mock https://mock.boxuegu.com/project/470/interface/api/9011
+ - mock https://mock.itxinfei.com/project/470/interface/api/9011
  ## 页面
  ![img](./demo.png)
  ## 项目结构

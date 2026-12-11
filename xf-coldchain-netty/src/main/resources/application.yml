@@ -2,6 +2,6 @@ server:
   port: 8186
 spring:
   application:
-    name: cold-netty
+    name: xf-coldchain-netty
   profiles:
     active: dev

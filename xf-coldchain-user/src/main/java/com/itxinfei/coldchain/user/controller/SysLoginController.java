@@ -59,7 +59,7 @@ public class SysLoginController {
         SysUserEntity user = sysUserService.queryByUserName("admin");
         Map<String, Object> map = new HashMap<String, Object>();
         map.put("name", user.getUsername());
-        map.put("company", "传智播客");
+        map.put("company", "心飞播客");
         map.put("phone", "");
         map.put("avatar", "");
         map.put("username", user.getUsername());

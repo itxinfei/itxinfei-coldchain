@@ -9,7 +9,7 @@ server:
     context-path: /cold
 spring:
   application:
-    name: cold-druid
+    name: xf-coldchain-druid
   # 环境 dev|test|prod
   profiles:
     active: dev
