@@ -1,0 +1,4 @@
+com\itxinfei\coldchain\gateway\common\TokenFilter.class
+com\itxinfei\coldchain\gateway\common\GatewayConfig.class
+com\itxinfei\coldchain\gateway\common\CorsConfig.class
+com\itxinfei\XinfeiGatewayApplication.class
