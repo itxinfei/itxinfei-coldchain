@@ -44,15 +44,15 @@
     </build>
     <!--子模块-->
     <modules>
-        <module>xf-coldchain-admin</module>
-        <module>xf-coldchain-common</module>
-        <module>xf-coldchain-druid</module>
-        <module>xf-coldchain-eureka</module>
-        <module>xf-coldchain-flink</module>
-        <module>xf-coldchain-gateway</module>
-        <module>xf-coldchain-jobs</module>
-        <module>xf-coldchain-monitor</module>
-        <module>xf-coldchain-netty</module>
-        <module>xf-coldchain-user</module>
+        <module>itxinfei-coldchain-admin</module>
+        <module>itxinfei-coldchain-common</module>
+        <module>itxinfei-coldchain-druid</module>
+        <module>itxinfei-coldchain-eureka</module>
+        <module>itxinfei-coldchain-flink</module>
+        <module>itxinfei-coldchain-gateway</module>
+        <module>itxinfei-coldchain-jobs</module>
+        <module>itxinfei-coldchain-monitor</module>
+        <module>itxinfei-coldchain-netty</module>
+        <module>itxinfei-coldchain-user</module>
     </modules>
 </project>

@@ -1,0 +1,7 @@
+server:
+  port: 8186
+spring:
+  application:
+    name: itxinfei-coldchain-netty
+  profiles:
+    active: dev
