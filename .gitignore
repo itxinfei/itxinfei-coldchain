@@ -16,3 +16,6 @@ logs/
 !/docs/index.html
 !/docs/.nojekyll
 /doc/
+
+# 本地环境变量（模板见 .env.example）
+.env
