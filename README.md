@@ -116,6 +116,34 @@ mvn clean install                  # 根目录构建所有模块
 # 设备报文接收：cold-netty-server(10010)；实时处理：cold-flink；前台：cold-ui(8000)
 ```
 
+## 界面截图
+
+> 以下为仓库自带在线演示站（`docs/demo/`，静态演示数据，不对接真实后端）的真实运行截图，2026-12-15 用 Chrome 实拍，未做修饰。
+
+<div align="center">
+<img src="docs/screenshots/demo-admin.png" alt="运营后台 · 工作台" width="100%">
+</div>
+
+<p align="center"><sub>运营后台 · 工作台</sub></p>
+
+<div align="center">
+<img src="docs/screenshots/demo-admin-narrow-01.png" alt="运营后台 · 1024 窄屏适配" width="100%">
+</div>
+
+<p align="center"><sub>运营后台 · 1024 窄屏适配</sub></p>
+
+<div align="center">
+<img src="docs/screenshots/demo-login.png" alt="运营后台 · 登录页" width="100%">
+</div>
+
+<p align="center"><sub>运营后台 · 登录页</sub></p>
+
+<div align="center">
+<img src="docs/screenshots/demo-portal.png" alt="演示入口页" width="100%">
+</div>
+
+<p align="center"><sub>演示入口页</sub></p>
+
 ## 边界
 
 - 这是冷链设备监控的学习 / 改造项目，演示数据与截图来自原课程项目，不连真实冷链设备。
