@@ -12,7 +12,7 @@ public class SinkToMySQL extends RichSinkFunction<MessageEntity> {
     private Connection connection = null;
     private PreparedStatement preparedStatement = null;
     private String userName = "cold";
-    private String password = "cold123";
+    private String password = System.getenv().getOrDefault("DB_PASSWORD", "");
     private String driverName = "com.mysql.jdbc.Driver";
     private String DBUrl = "jdbc:mysql://172.168.20.221:3308/cold-admin?allowMultiQueries=true&useUnicode=true&characterEncoding=UTF-8&useSSL=false&autoReconnect=true";
     private StringBuffer sql = new StringBuffer();
