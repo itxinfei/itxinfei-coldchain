@@ -20,6 +20,9 @@
   <a href=" ">
     <img alt="code style" src="https://img.shields.io/badge/license-Apache-green">
   </a> 
+  <a href="https://gitee.com/itxinfei/itxinfei-coldchain/stargazers">
+    <img alt="star" src="https://gitee.com/itxinfei/itxinfei-coldchain/badge/star.svg?theme=gvp">
+  </a> 
 </p>
 
 > **心飞冷链（xf-coldchain）**：原学习项目「冰眼冷链」经品牌化改造与 Spring Boot 4.0.10 + JDK 25 升级后的心飞为你飞系列项目。
@@ -39,6 +42,24 @@
 - 统计分析可视化
 
 从而提升了生鲜、药品仓储、运输的安全管控水平，增强了政府、企业对业务各环节的了解和管理。
+
+### 痛点与解法
+
+| 你关心的 | 这套怎么解 |
+|---|---|
+| 冷链温湿度靠人工抄表，成本高还不可靠 | Netty 接收设备报文，采集自动化 |
+| 指标阈值写死在代码里，改一次发一次版 | 监控指标配置化，改配置即可 |
+| 温度超标没人及时知道 | 预警通知自动化，Flink 实时处理 + 任务调度 |
+| 历史数据查不动、看不出趋势 | Druid 查历史 + Superset 统计分析可视化 |
+
+## 关键数字
+
+以下来自「微服务拆分」清单，是工程结构统计，不是性能压测数据：
+
+- **11 个服务**：user / admin / common / monitor / druid / eureka / gateway / flink / jobs / netty-server / ui
+- 端口覆盖 **8000–10010**：网关 8080、注册中心 8001、设备报文 10010、前台 8000
+- 技术栈：**JDK 25 / Maven 3.6.3+ / Spring Boot 4.0.10**，实时处理用 Flink
+
 ## 二、项目截图
 ### 1、系统用例图
 
@@ -81,7 +102,24 @@ cold
 cold-ui 8000 # 前台页面
 ```
 
-## 四、安装部署--待更新,,,
+## 启动命令
+
+后端为多模块 Maven 工程（JDK 25 / Maven 3.6.3+），按注册中心 → 网关 → 各业务服务顺序启动：
+
+```bash
+mvn clean install                  # 根目录构建所有模块
+# 依次启动 cold-eureka(8001) → cold-gateway(8080) → cold-user/admin/monitor/druid/jobs
+# 设备报文接收：cold-netty-server(10010)；实时处理：cold-flink；前台：cold-ui(8000)
+```
+
+## 边界
+
+- 这是冷链设备监控的学习 / 改造项目，演示数据与截图来自原课程项目，不连真实冷链设备。
+- 未做生产级压测与安全审计，接真实设备前请自行补齐。
+- 部分图床图片为外链，若失效以仓库内文档为准。
+
+## 四、安装部署
+
 docker安装软件
 - docker run --name superset -d -p 7088:8088 -v /opt/docker/superset:/home/superset amancevice/superset
 初始化superset数据库
