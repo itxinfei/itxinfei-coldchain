@@ -16,7 +16,7 @@
 
     <properties>
         <java.version>25</java.version>
-        <mybatisplus.version>3.1.2</mybatisplus.version>
+        <mybatisplus.version>3.5.18.1</mybatisplus.version>
         <kaptcha.version>0.0.9</kaptcha.version>
         <spring-cloud.version>Greenwich.SR2</spring-cloud.version>
     </properties>
@@ -48,12 +48,7 @@
         </dependency>
         <dependency>
             <groupId>com.baomidou</groupId>
-            <artifactId>mybatis-plus</artifactId>
-            <version>${mybatisplus.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>com.baomidou</groupId>
-            <artifactId>mybatis-plus-boot-starter</artifactId>
+            <artifactId>mybatis-plus-spring-boot4-starter</artifactId>
             <version>${mybatisplus.version}</version>
         </dependency>
         <dependency>
