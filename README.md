@@ -25,6 +25,9 @@
   </a> 
 </p>
 
+> 官网：<https://itxinfei-coldchain.pages.dev/> ｜ 演示：<https://itxinfei-coldchain.pages.dev/demo/>（访问码 itxinfei） ｜ 仓库：<https://gitee.com/itxinfei/itxinfei-coldchain> · <https://github.com/itxinfei/itxinfei-coldchain>
+
+
 > **心飞冷链（xf-coldchain）**：原学习项目「冰眼冷链」经品牌化改造与 Spring Boot 4.0.10 + JDK 25 升级后的心飞为你飞系列项目。
 >
 
@@ -109,6 +112,7 @@ cold-ui 8000 # 前台页面
 ```bash
 mvn clean install                  # 根目录构建所有模块
 # 依次启动 cold-eureka(8001) → cold-gateway(8080) → cold-user/admin/monitor/druid/jobs
+
 # 设备报文接收：cold-netty-server(10010)；实时处理：cold-flink；前台：cold-ui(8000)
 ```
 
