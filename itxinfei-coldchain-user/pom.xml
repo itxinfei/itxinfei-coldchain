@@ -20,7 +20,7 @@
         <commons.io.version>2.5</commons.io.version>
         <mybatisplus.version>3.5.18.1</mybatisplus.version>
         <lombok.version>1.18.48</lombok.version>
-        <druid.version>1.1.13</druid.version>
+        <druid.version>1.2.28</druid.version>
         <commons.io.version>2.5</commons.io.version>
     </properties>
 
@@ -83,17 +83,6 @@
         </dependency>
     </dependencies>
 
-    <dependencyManagement>
-        <dependencies>
-            <dependency>
-                <groupId>org.springframework.cloud</groupId>
-                <artifactId>spring-cloud-dependencies</artifactId>
-                <version>Greenwich.SR2</version>
-                <type>pom</type>
-                <scope>import</scope>
-            </dependency>
-        </dependencies>
-    </dependencyManagement>
 
     <build>
         <plugins>
