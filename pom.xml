@@ -47,7 +47,8 @@
         <module>itxinfei-coldchain-admin</module>
         <module>itxinfei-coldchain-common</module>
         <module>itxinfei-coldchain-druid</module>
-        <module>itxinfei-coldchain-eureka</module>
+        <!-- eureka 模块已移除：Spring Cloud 2025.1.5 不再提供 Netflix Eureka（eureka-server 坐标已删除），
+             注册中心统一走 Nacos v3.3.1（见部署手册 §2）。模块 pom 与代码保留，不参与构建。 -->
         <module>itxinfei-coldchain-flink</module>
         <module>itxinfei-coldchain-gateway</module>
         <module>itxinfei-coldchain-jobs</module>
