@@ -1,42 +1,61 @@
-![](byll.png)
+<p align="center"><img src="docs/brand/banner.png" alt="ITXINFEI COLD CHAIN" width="100%"/></p>
+
+<h1 align="center">心飞冷链 · 冷链物流设备监控平台</h1>
 
 <p align="center">
-  <a href="https://gitee.com/itxinfei">
-    <img alt="code style" src="https://img.shields.io/badge/心飞为你飞-https%3A%2F%2Fgitee.com%2Fitxinfei-green">
-  </a> 
-  <a href="https://qm.qq.com/cgi-bin/qm/qr?k=9yLlyD1dRBL97xmBKw43zRt0-6xg8ohb&jump_from=webapi">
-    <img alt="code style" src="https://img.shields.io/badge/QQ群-863662849-red">
-  </a> 
-  <a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&email=f0hLSE9OTkdHTT8ODlEcEBI">
-    <img alt="code style" src="https://img.shields.io/badge/mail-itxinfei@gmail.com-red">
-  </a> 
-
-  <a href=" ">
-    <img alt="code style" src="https://img.shields.io/badge/JDK-25-brightgreen">
-  </a> 
-  <a href=" ">
-    <img alt="maven" src="https://img.shields.io/badge/maven-3.6.3%2B-yellowgreen">
-  </a>
-  <a href=" ">
-    <img alt="code style" src="https://img.shields.io/badge/license-Apache-green">
-  </a> 
-  <a href="https://gitee.com/itxinfei/itxinfei-coldchain/stargazers">
-    <img alt="star" src="https://gitee.com/itxinfei/itxinfei-coldchain/badge/star.svg?theme=gvp">
-  </a> 
+  <b>设备报文自动采集 · 监控指标配置化 · 超标实时预警 · 统计分析可视化</b><br/>
+  12 个 Maven 模块、191 个 Java 文件、35 个前端页面、3 个演示端；Spring Boot 4.0.10 + Spring Cloud 2025.1.5 + Spring Cloud Alibaba 2025.1.0.0 + JDK 25
 </p>
 
-> 官网：<https://itxinfei-coldchain.pages.dev/> ｜ 演示：<https://itxinfei-coldchain.pages.dev/demo/>（访问码 itxinfei） ｜ 仓库：<https://gitee.com/itxinfei/itxinfei-coldchain> · <https://github.com/itxinfei/itxinfei-coldchain>
+<p align="center">
+  <b>GitHub Pages</b>　
+  <a href="https://itxinfei.github.io/itxinfei-coldchain/"><b>🌐 官网首页</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-coldchain/demo/admin/"><b>🖥 运营后台演示</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-coldchain/demo/mobile/"><b>📱 司机端演示</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-coldchain/demo/screen/"><b>📺 温控大屏演示</b></a>
+</p>
 
+<p align="center">
+  <b>Cloudflare</b>　
+  <a href="https://itxinfei-coldchain.pages.dev/"><b>🌐 官网首页</b></a> ·
+  <a href="https://itxinfei-coldchain.pages.dev/demo/admin/"><b>🖥 运营后台演示</b></a> ·
+  <a href="https://itxinfei-coldchain.pages.dev/demo/mobile/"><b>📱 司机端演示</b></a> ·
+  <a href="https://itxinfei-coldchain.pages.dev/demo/screen/"><b>📺 温控大屏演示</b></a>
+</p>
 
-> **心飞冷链（xf-coldchain）**：原学习项目「冰眼冷链」经品牌化改造与 Spring Boot 4.0.10 + JDK 25 升级后的心飞为你飞系列项目。
->
+<p align="center">
+  <a href="https://gitee.com/itxinfei/itxinfei-coldchain" target="_blank">Gitee</a> ·
+  <a href="https://github.com/itxinfei/itxinfei-coldchain" target="_blank">GitHub</a> ·
+  <a href="https://gitee.com/itxinfei/itxinfei-coldchain/releases">Releases</a>
+</p>
+
+<p align="center">
+  <a href="https://gitee.com/itxinfei/itxinfei-coldchain/stargazers"><img src="https://gitee.com/itxinfei/itxinfei-coldchain/badge/star.svg?theme=gvp" alt="star"></a>
+  <a href="https://gitee.com/itxinfei/itxinfei-coldchain/members"><img src="https://gitee.com/itxinfei/itxinfei-coldchain/badge/fork.svg?theme=gvp" alt="fork"></a>
+</p>
+
+<p align="center">
+  <img alt="JDK" src="https://img.shields.io/badge/JDK-25-brightgreen">
+  <img alt="Spring Boot" src="https://img.shields.io/badge/Spring%20Boot-4.0.10-blueviolet">
+  <img alt="Spring Cloud" src="https://img.shields.io/badge/Spring%20Cloud-2025.1.5-orange">
+  <img alt="Spring Cloud Alibaba" src="https://img.shields.io/badge/Spring%20Cloud%20Alibaba-2025.1.0.0-red">
+  <img alt="License" src="https://img.shields.io/badge/license-Apache--2.0-blue">
+</p>
+
+<p align="center"><b>简体中文</b> · <a href="README.en.md">English</a></p>
+
+<p align="center"><sub>演示站为静态 mock 数据，不连接真实冷链设备；访问码 <code>itxinfei</code>（Cloudflare 与 GitHub Pages 一致），运营后台 / 司机端 / 温控大屏均为 <code>admin / demo123456</code>，已预填，点登录即可进入。完整后端部署见「启动命令」。GitHub Pages 为备用镜像。</sub></p>
+
+---
+
+> **心飞冷链（itxinfei-coldchain，旧代号 xf-coldchain）**：原学习项目「冰眼冷链」经品牌化改造与 Spring Boot 4.0.10 + JDK 25 升级后的心飞为你飞系列项目。
 
 ## 一、项目介绍
 心飞冷链物流设备监控系统，是一款应用于食品生鲜、医药冷链的仓储、运输环节中针对温度、湿度、电量等进行监控、预警和统计分析的系统。实现了冷链监控环节的数据采集自动化、监控指标配置化、预警通知自动化、统计分析可视化，从而提升了生鲜、药品仓储、运输的安全管控水平，增强了企业对业务各环节的管理和控制。
 
 因为在冷链物资流转过程中，对物资的生产、运输、存储、销售时的温度、湿度等各种指标要求比较高，为了减轻人工成本、提高设备检测的可靠性，需要专门的软件系统来进行系统化、自动化操作。
 
-冷眼物流设备监控系统是一款应用于对食品、药品冷链仓储、运输的环节中针对温度、湿度、电量等进行监控、预警和统计分析的系统。
+心飞冷链物流设备监控系统是一款应用于对食品、药品冷链仓储、运输的环节中针对温度、湿度、电量等进行监控、预警和统计分析的系统。
 实现了冷链监控环节的：
 
 - 数据采集自动化
@@ -57,11 +76,12 @@
 
 ## 关键数字
 
-以下来自「微服务拆分」清单，是工程结构统计，不是性能压测数据：
+以下来自仓库源码与「微服务拆分」清单，是工程结构统计，不是性能压测数据：
 
-- **11 个服务**：user / admin / common / monitor / druid / eureka / gateway / flink / jobs / netty-server / ui
+- **12 个 Maven 模块**：admin / common / druid / eureka / flink / front / gateway / jobs / monitor / netty / ui / user（其中 front 为前台相关 Java 模块，ui 为前端工程）
 - 端口覆盖 **8000–10010**：网关 8080、注册中心 8001、设备报文 10010、前台 8000
-- 技术栈：**JDK 25 / Maven 3.6.3+ / Spring Boot 4.0.10**，实时处理用 Flink
+- 技术栈：**JDK 25 / Maven 3.9+ / Spring Boot 4.0.10 / Spring Cloud 2025.1.5 / Spring Cloud Alibaba 2025.1.0.0**，实时处理用 Flink
+- 源码规模：**191 个 Java 文件、35 个 Vue 页面、17 张数据表**（cold-admin 5 + cold-jobs 10 + cold-user 2）
 
 ## 二、项目截图
 ### 1、系统用例图
@@ -107,7 +127,7 @@ cold-ui 8000 # 前台页面
 
 ## 启动命令
 
-后端为多模块 Maven 工程（JDK 25 / Maven 3.6.3+），按注册中心 → 网关 → 各业务服务顺序启动：
+后端为多模块 Maven 工程（JDK 25 / Maven 3.9+），按注册中心 → 网关 → 各业务服务顺序启动：
 
 ```bash
 mvn clean install                  # 根目录构建所有模块
