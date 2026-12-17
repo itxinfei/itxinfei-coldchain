@@ -1,7 +1,7 @@
 package com.itxinfei.coldchain.user.service;
 
 import com.itxinfei.coldchain.common.utils.Result;
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 import com.itxinfei.coldchain.common.user.entity.SysUserTokenEntity;
 
 /**

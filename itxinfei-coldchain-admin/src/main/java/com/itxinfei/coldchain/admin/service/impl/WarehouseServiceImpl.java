@@ -3,7 +3,7 @@ package com.itxinfei.coldchain.admin.service.impl;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.itxinfei.coldchain.admin.service.WarehouseService;
 import com.itxinfei.coldchain.common.admin.dao.WarehouseDao;
 import com.itxinfei.coldchain.common.admin.entity.WarehouseEntity;

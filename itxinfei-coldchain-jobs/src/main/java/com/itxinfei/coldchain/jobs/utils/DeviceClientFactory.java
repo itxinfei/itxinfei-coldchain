@@ -89,7 +89,6 @@ public class DeviceClientFactory {
             channel.closeFuture().sync();
         } catch (InterruptedException e) {
             logger.error(e.getMessage());
-            e.printStackTrace();
         } finally {
             group.shutdownGracefully(); //释放线程池资源
         }

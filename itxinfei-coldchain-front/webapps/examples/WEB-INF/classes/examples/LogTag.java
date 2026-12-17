@@ -24,8 +24,9 @@ import javax.servlet.jsp.JspTagException;
 /**
  * Log the contents of the body. Could be used to handle errors etc.
  */
-public class LogTag extends ExampleTagBase {
-
+public class LogTag extends ExampleTagBase 
+{
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(LogTag.class);
     private static final long serialVersionUID = 1L;
 
     boolean toBrowser = false;
@@ -49,7 +50,7 @@ public class LogTag extends ExampleTagBase {
     public int doAfterBody() throws JspException {
         try {
             String s = bodyOut.getString();
-            System.err.println(s);
+            log.error(s);
             if (toBrowser) {
                 bodyOut.writeOut(bodyOut.getEnclosingWriter());
             }

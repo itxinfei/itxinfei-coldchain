@@ -39,8 +39,9 @@ import javax.servlet.http.HttpServletResponse;
  * @author Amy Roh
  * @author Dmitri Valdin
  */
-public class CompressionFilter implements Filter {
-
+public class CompressionFilter implements Filter 
+{
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(CompressionFilter.class);
     /**
      * Minimal reasonable threshold.
      */
@@ -91,8 +92,8 @@ public class CompressionFilter implements Filter {
             compressionThreshold = Integer.parseInt(str);
             if (compressionThreshold != 0 && compressionThreshold < MIN_THRESHOLD) {
                 if (debug > 0) {
-                    System.out.println("compressionThreshold should be either 0 - no compression or >= " + MIN_THRESHOLD);
-                    System.out.println("compressionThreshold set to " + MIN_THRESHOLD);
+                    log.info("compressionThreshold should be either 0 - no compression or >= " + MIN_THRESHOLD);
+                    log.info("compressionThreshold set to " + MIN_THRESHOLD);
                 }
                 compressionThreshold = MIN_THRESHOLD;
             }
@@ -103,8 +104,8 @@ public class CompressionFilter implements Filter {
             compressionBuffer = Integer.parseInt(str);
             if (compressionBuffer < MIN_BUFFER) {
                 if (debug > 0) {
-                    System.out.println("compressionBuffer should be >= " + MIN_BUFFER);
-                    System.out.println("compressionBuffer set to " + MIN_BUFFER);
+                    log.info("compressionBuffer should be >= " + MIN_BUFFER);
+                    log.info("compressionBuffer set to " + MIN_BUFFER);
                 }
                 compressionBuffer = MIN_BUFFER;
             }
@@ -130,7 +131,7 @@ public class CompressionFilter implements Filter {
             }
 
             if (debug > 0) {
-                System.out.println("compressionMimeTypes set to " +
+                log.info("compressionMimeTypes set to " +
                         Arrays.toString(compressionMimeTypes));
             }
         }
@@ -166,12 +167,12 @@ public class CompressionFilter implements Filter {
             throws IOException, ServletException {
 
         if (debug > 0) {
-            System.out.println("@doFilter");
+            log.info("@doFilter");
         }
 
         if (compressionThreshold == 0) {
             if (debug > 0) {
-                System.out.println("doFilter got called, but compressionThreshold is set to 0 - no compression");
+                log.info("doFilter got called, but compressionThreshold is set to 0 - no compression");
             }
             chain.doFilter(request, response);
             return;
@@ -180,14 +181,14 @@ public class CompressionFilter implements Filter {
         boolean supportCompression = false;
         if (request instanceof HttpServletRequest) {
             if (debug > 1) {
-                System.out.println("requestURI = " + ((HttpServletRequest)request).getRequestURI());
+                log.info("requestURI = " + ((HttpServletRequest)request).getRequestURI());
             }
 
             // Are we allowed to compress ?
             String s = ((HttpServletRequest)request).getParameter("gzip");
             if ("false".equals(s)) {
                 if (debug > 0) {
-                    System.out.println("got parameter gzip=false --> don't compress, just chain filter");
+                    log.info("got parameter gzip=false --> don't compress, just chain filter");
                 }
                 chain.doFilter(request, response);
                 return;
@@ -199,12 +200,12 @@ public class CompressionFilter implements Filter {
                 String name = e.nextElement();
                 if (name.indexOf("gzip") != -1) {
                     if (debug > 0) {
-                        System.out.println("supports compression");
+                        log.info("supports compression");
                     }
                     supportCompression = true;
                 } else {
                     if (debug > 0) {
-                        System.out.println("no support for compression");
+                        log.info("no support for compression");
                     }
                 }
             }
@@ -219,7 +220,7 @@ public class CompressionFilter implements Filter {
                 wrappedResponse.setCompressionBuffer(compressionBuffer);
                 wrappedResponse.setCompressionMimeTypes(compressionMimeTypes);
                 if (debug > 0) {
-                    System.out.println("doFilter gets called with compression");
+                    log.info("doFilter gets called with compression");
                 }
                 try {
                     chain.doFilter(request, wrappedResponse);
@@ -230,7 +231,7 @@ public class CompressionFilter implements Filter {
             }
         } else {
             if (debug > 0) {
-                System.out.println("doFilter gets called w/o compression");
+                log.info("doFilter gets called w/o compression");
             }
             chain.doFilter(request, response);
             return;

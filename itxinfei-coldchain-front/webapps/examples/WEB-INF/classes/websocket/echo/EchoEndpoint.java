@@ -25,8 +25,9 @@ import jakarta.websocket.MessageHandler;
 import jakarta.websocket.RemoteEndpoint;
 import jakarta.websocket.Session;
 
-public class EchoEndpoint extends Endpoint {
-
+public class EchoEndpoint extends Endpoint 
+{
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(EchoEndpoint.class);
     @Override
     public void onOpen(Session session, EndpointConfig endpointConfig) {
         RemoteEndpoint.Basic remoteEndpointBasic = session.getBasicRemote();
@@ -51,7 +52,7 @@ public class EchoEndpoint extends Endpoint {
                 }
             } catch (IOException e) {
                 // TODO Auto-generated catch block
-                e.printStackTrace();
+                log.error("WebSocket文本消息回发失败", e);
             }
         }
     }
@@ -73,7 +74,7 @@ public class EchoEndpoint extends Endpoint {
                 }
             } catch (IOException e) {
                 // TODO Auto-generated catch block
-                e.printStackTrace();
+                log.error("WebSocket二进制消息回发失败", e);
             }
         }
     }

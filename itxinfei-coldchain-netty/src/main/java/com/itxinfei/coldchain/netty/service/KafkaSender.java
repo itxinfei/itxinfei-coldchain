@@ -8,8 +8,9 @@ import org.springframework.stereotype.Component;
  * @author Administrator
  */
 @Component
-public class KafkaSender {
-
+public class KafkaSender 
+{
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(KafkaSender.class);
     @Autowired
     private KafkaTemplate<String, String> kafkaTemplate;
 
@@ -17,7 +18,7 @@ public class KafkaSender {
         try {
             kafkaTemplate.send(topic, message);
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("发送Kafka消息失败", e);
             return false;
         }
         return true;

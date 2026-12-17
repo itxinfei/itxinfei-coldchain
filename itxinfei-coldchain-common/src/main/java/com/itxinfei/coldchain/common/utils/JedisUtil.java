@@ -13,8 +13,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-public class JedisUtil implements Serializable {
-
+public class JedisUtil implements Serializable 
+{
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(JedisUtil.class);
     //private Logger log = Logger.getLogger(this.getClass());
     /**
      * 缓存生存时间
@@ -1549,12 +1550,12 @@ public class JedisUtil implements Serializable {
         JedisUtil jedisUtil = JedisUtil.getInstance();
         JedisUtil.Strings strings = jedisUtil.new Strings();
         strings.set("nnn", "nnnn");
-        System.out.println("-----" + strings.get("nnn"));
+        log.info("-----" + strings.get("nnn"));
 
         Jedis jedis = JedisUtil.getInstance().getJedis();
         for (int i = 0; i < 10; i++) {
             jedis.set("test", "test");
-            System.out.println(i + "==" + jedis.get("test"));
+            log.info(i + "==" + jedis.get("test"));
 
         }
         JedisUtil.getInstance().returnJedis(jedis);

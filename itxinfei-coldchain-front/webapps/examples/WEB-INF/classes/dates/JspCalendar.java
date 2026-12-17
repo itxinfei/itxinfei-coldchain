@@ -19,8 +19,9 @@ package dates;
 import java.util.Calendar;
 import java.util.Date;
 
-public class JspCalendar {
-    final Calendar calendar;
+public class JspCalendar 
+{
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(JspCalendar.class);
 
     public JspCalendar() {
         calendar = Calendar.getInstance();
@@ -123,7 +124,7 @@ public class JspCalendar {
     }
 
     private static void p(String x) {
-        System.out.println(x);
+        log.info(x);
     }
 
 

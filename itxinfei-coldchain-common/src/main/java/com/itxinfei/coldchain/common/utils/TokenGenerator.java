@@ -42,8 +42,7 @@ public class TokenGenerator {
             return toHexString(messageDigest);
         }
         catch (Exception e) {
-            e.printStackTrace();
-            logger.error("生成Token失败");
+            logger.error("生成Token失败", e);
         }
         return null;
     }

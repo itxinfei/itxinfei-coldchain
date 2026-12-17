@@ -61,7 +61,6 @@ public class ServerHandler extends ChannelInboundHandlerAdapter {
             }
 
         } catch (Exception e) {
-            e.printStackTrace();
             logger.error(e.getMessage());
         } finally {
             //使用完ByteBuf之后，需要主动去释放资源，否则，资源一直在内存中加载，容易造成内存泄漏

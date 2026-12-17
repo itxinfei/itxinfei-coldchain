@@ -34,6 +34,7 @@ import javax.servlet.http.HttpSessionListener;
  */
 public final class SessionListener implements ServletContextListener,
         HttpSessionAttributeListener, HttpSessionListener {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(SessionListener.class);
 
     // ----------------------------------------------------- Instance Variables
 
@@ -153,7 +154,7 @@ public final class SessionListener implements ServletContextListener,
         if (context != null) {
             context.log("SessionListener: " + message);
         } else {
-            System.out.println("SessionListener: " + message);
+            log.info("SessionListener: " + message);
         }
 
     }

@@ -36,6 +36,7 @@ import javax.servlet.http.HttpServletResponseWrapper;
  */
 public class CompressionServletResponseWrapper
         extends HttpServletResponseWrapper {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(CompressionServletResponseWrapper.class);
 
     // ----------------------------------------------------- Constructor
 
@@ -49,7 +50,7 @@ public class CompressionServletResponseWrapper
         super(response);
         origResponse = response;
         if (debug > 1) {
-            System.out.println("CompressionServletResponseWrapper constructor gets called");
+            log.info("CompressionServletResponseWrapper constructor gets called");
         }
     }
 
@@ -110,7 +111,7 @@ public class CompressionServletResponseWrapper
      */
     public void setCompressionThreshold(int threshold) {
         if (debug > 1) {
-            System.out.println("setCompressionThreshold to " + threshold);
+            log.info("setCompressionThreshold to " + threshold);
         }
         this.compressionThreshold = threshold;
     }
@@ -122,7 +123,7 @@ public class CompressionServletResponseWrapper
      */
     public void setCompressionBuffer(int buffer) {
         if (debug > 1) {
-            System.out.println("setCompressionBuffer to " + buffer);
+            log.info("setCompressionBuffer to " + buffer);
         }
         this.compressionBuffer = buffer;
     }
@@ -135,7 +136,7 @@ public class CompressionServletResponseWrapper
      */
     public void setCompressionMimeTypes(String[] mimeTypes) {
         if (debug > 1) {
-            System.out.println("setCompressionMimeTypes to " +
+            log.info("setCompressionMimeTypes to " +
                     Arrays.toString(mimeTypes));
         }
         this.compressionMimeTypes = mimeTypes;
@@ -162,7 +163,7 @@ public class CompressionServletResponseWrapper
      */
     protected ServletOutputStream createOutputStream() throws IOException {
         if (debug > 1) {
-            System.out.println("createOutputStream gets called");
+            log.info("createOutputStream gets called");
         }
 
         CompressionResponseStream stream = new CompressionResponseStream(
@@ -205,7 +206,7 @@ public class CompressionServletResponseWrapper
     @Override
     public void flushBuffer() throws IOException {
         if (debug > 1) {
-            System.out.println("flush buffer @ GZipServletResponseWrapper");
+            log.info("flush buffer @ GZipServletResponseWrapper");
         }
         ((CompressionResponseStream)stream).flush();
 
@@ -229,7 +230,7 @@ public class CompressionServletResponseWrapper
             stream = createOutputStream();
         }
         if (debug > 1) {
-            System.out.println("stream is set to "+stream+" in getOutputStream");
+            log.info("stream is set to "+stream+" in getOutputStream");
         }
 
         return stream;
@@ -255,11 +256,11 @@ public class CompressionServletResponseWrapper
 
         stream = createOutputStream();
         if (debug > 1) {
-            System.out.println("stream is set to "+stream+" in getWriter");
+            log.info("stream is set to "+stream+" in getWriter");
         }
         String charEnc = origResponse.getCharacterEncoding();
         if (debug > 1) {
-            System.out.println("character encoding is " + charEnc);
+            log.info("character encoding is " + charEnc);
         }
         writer = new PrintWriter(new OutputStreamWriter(stream, charEnc));
 

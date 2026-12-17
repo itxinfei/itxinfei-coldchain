@@ -11,8 +11,9 @@ import redis.clients.jedis.util.SafeEncoder;
 /**
  *
  */
-public class MessageAggregate implements MapFunction<MessageEntity, MessageEntity> {
-
+public class MessageAggregate implements MapFunction<MessageEntity, MessageEntity> 
+{
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(MessageAggregate.class);
     final JedisUtil jedisUtil = JedisUtil.getInstance();
 
     @Override
@@ -55,7 +56,7 @@ public class MessageAggregate implements MapFunction<MessageEntity, MessageEntit
         } catch (Exception e) {
             jedisUtil.returnBrokenResource(jedis);
 
-            e.printStackTrace();
+            log.error("消息聚合处理失败", e);
         } finally {
             jedisUtil.returnJedis(jedis);
         }

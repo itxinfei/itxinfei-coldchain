@@ -34,8 +34,9 @@ import javax.servlet.jsp.tagext.ValidationMessage;
  *
  * @author Craig McClanahan
  */
-public class DebugValidator extends TagLibraryValidator {
-
+public class DebugValidator extends TagLibraryValidator 
+{
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(DebugValidator.class);
 
     // ----------------------------------------------------- Instance Variables
 
@@ -58,7 +59,7 @@ public class DebugValidator extends TagLibraryValidator {
     public ValidationMessage[] validate(String prefix, String uri,
                                         PageData page) {
 
-        System.out.println("---------- Prefix=" + prefix + " URI=" + uri +
+        log.info("---------- Prefix=" + prefix + " URI=" + uri +
                            "----------");
 
         InputStream is = page.getInputStream();
@@ -73,8 +74,8 @@ public class DebugValidator extends TagLibraryValidator {
                 break;
             }
         }
-        System.out.println();
-        System.out.println("-----------------------------------------------");
+        log.info();
+        log.info("-----------------------------------------------");
         return null;
 
     }

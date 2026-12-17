@@ -22,8 +22,9 @@ import java.util.Random;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.atomic.AtomicInteger;
 
-public class Stockticker implements Runnable {
-        public volatile boolean run = true;
+public class Stockticker implements Runnable 
+{
+        private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(Stockticker.class);
         protected final AtomicInteger counter = new AtomicInteger(0);
         final List<TickListener> listeners = new CopyOnWriteArrayList<>();
         protected volatile Thread ticker = null;
@@ -113,7 +114,7 @@ public class Stockticker implements Runnable {
             } catch (InterruptedException ix) {
                 // Ignore
             } catch (Exception x) {
-                x.printStackTrace();
+                log.error("行情线程运行异常", x);
             }
         }
 

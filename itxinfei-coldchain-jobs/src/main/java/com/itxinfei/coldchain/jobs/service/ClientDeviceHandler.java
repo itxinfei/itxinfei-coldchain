@@ -43,7 +43,7 @@ public class ClientDeviceHandler extends ChannelInboundHandlerAdapter {
     @Override
     public void exceptionCaught(ChannelHandlerContext ctx, Throwable cause) throws Exception {
         //logger.info("ClientDeviceHandler.exceptionCaught()");
-        cause.printStackTrace();
+        logger.error("模拟硬件连接异常", cause);
         ctx.close(); // 关闭发生异常的连接
     }
 }

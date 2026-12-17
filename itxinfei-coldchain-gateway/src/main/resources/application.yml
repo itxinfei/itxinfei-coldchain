@@ -8,16 +8,14 @@ server:
   servlet:
     context-path: /cold
 
-eureka:
-  client:
-    service-url:
-      defaultZone: http://localhost:8001/eureka
-
 spring:
   application:
     name: itxinfei-coldchain-gateway
 
   cloud:
+    nacos:
+      discovery:
+        server-addr: 192.168.20.88:8848
     gateway:
       discovery:
         locator:

@@ -3,8 +3,9 @@ package com.itxinfei.coldchain.druid.common;
 import java.sql.*;
 import java.util.Properties;
 
-public class DruidHelper {
-
+public class DruidHelper 
+{
+	private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(DruidHelper.class);
 	private String url = "jdbc:avatica:remote:url=http://localhost:8888/druid/v2/sql/avatica/";
 	private Properties conf = new Properties();
 	private Connection connection;
@@ -20,7 +21,7 @@ public class DruidHelper {
 				connection = DriverManager.getConnection(url, conf);				
 			}
 		} catch (SQLException e) {
-			e.printStackTrace();
+			log.error("获得Druid连接失败", e);
 		}
 		return connection;
 	}
@@ -43,7 +44,7 @@ public class DruidHelper {
 				connection.close();
 			}
 		} catch (SQLException e) {
-			e.printStackTrace();
+			log.error("关闭Druid连接失败", e);
 		}
 	}
 	

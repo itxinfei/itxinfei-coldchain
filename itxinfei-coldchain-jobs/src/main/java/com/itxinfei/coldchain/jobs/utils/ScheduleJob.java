@@ -4,7 +4,6 @@ import com.itxinfei.coldchain.common.job.entity.ScheduleJobEntity;
 import com.itxinfei.coldchain.common.job.entity.ScheduleJobLogEntity;
 import com.itxinfei.coldchain.common.utils.SpringContextUtils;
 import com.itxinfei.coldchain.jobs.service.ScheduleJobLogService;
-import org.apache.commons.lang.StringUtils;
 import org.quartz.JobExecutionContext;
 import org.quartz.JobExecutionException;
 import org.slf4j.Logger;
@@ -63,7 +62,9 @@ public class ScheduleJob extends QuartzJobBean {
 
             //任务状态    0：成功    1：失败
             log.setStatus(1);
-            log.setError(StringUtils.substring(e.toString(), 0, 2000));
+            // 错误信息截断到 2000 字符（commons-lang 2.x 已移除，改为手写）
+            String errMsg = e.toString();
+            log.setError(errMsg.length() > 2000 ? errMsg.substring(0, 2000) : errMsg);
         } finally {
             scheduleJobLogService.save(log);
         }

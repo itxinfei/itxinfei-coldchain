@@ -13,8 +13,9 @@ import java.util.*;
  * @author Administrator
  */
 @Service("druidService")
-public class DruidServiceImpl implements DruidService {
-    
+public class DruidServiceImpl implements DruidService 
+{
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(DruidServiceImpl.class);
     @Override
     public Result queryDruidList(Map<String, Object> params) {
         //根据参数组装查询条件
@@ -42,7 +43,7 @@ public class DruidServiceImpl implements DruidService {
 
             return Result.ok(map);
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("查询Druid监控数据失败", e);
         } finally {
             helper.close(connection, st, rs);
         }
@@ -122,7 +123,7 @@ public class DruidServiceImpl implements DruidService {
         stringBuffer.append(" limit ");
         stringBuffer.append(limit);
 
-        System.out.println(stringBuffer.toString());
+        log.info(stringBuffer.toString());
         return stringBuffer.toString();
     }
 

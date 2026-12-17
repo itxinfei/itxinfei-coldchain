@@ -1,6 +1,6 @@
 package com.itxinfei.coldchain.admin.service;
 
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 import com.itxinfei.coldchain.common.admin.entity.HostEntity;
 import com.itxinfei.coldchain.common.utils.PageUtils;
 

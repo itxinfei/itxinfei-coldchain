@@ -1,6 +1,6 @@
 package com.itxinfei.coldchain.user.service.impl;
 
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.itxinfei.coldchain.common.utils.Result;
 import com.itxinfei.coldchain.common.utils.TokenGenerator;
 import com.itxinfei.coldchain.common.user.dao.SysUserTokenDao;

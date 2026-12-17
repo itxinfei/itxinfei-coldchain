@@ -5,7 +5,9 @@ import java.io.ByteArrayOutputStream;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 
-public class SerializeUtil {
+public class SerializeUtil 
+{
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(SerializeUtil.class);
     /**
      * 序列化
      *
@@ -42,7 +44,7 @@ public class SerializeUtil {
             ObjectInputStream ois = new ObjectInputStream(bais);
             return ois.readObject();
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("反序列化失败", e);
         }
         return null;
     }

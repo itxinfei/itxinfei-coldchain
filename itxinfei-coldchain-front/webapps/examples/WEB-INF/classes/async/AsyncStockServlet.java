@@ -67,7 +67,7 @@ public class AsyncStockServlet extends HttpServlet implements TickListener, Asyn
                 ticker.addTickListener(this);
             }
         } else {
-            new Exception("Async Not Supported").printStackTrace();
+            log.error("Async is not supported.");
             resp.sendError(400,"Async is not supported.");
         }
     }

@@ -8,7 +8,9 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 
-public class SinkToMySQL extends RichSinkFunction<MessageEntity> {
+public class SinkToMySQL extends RichSinkFunction<MessageEntity> 
+{
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(SinkToMySQL.class);
     private Connection connection = null;
     private PreparedStatement preparedStatement = null;
     private String userName = "cold";
@@ -60,7 +62,7 @@ public class SinkToMySQL extends RichSinkFunction<MessageEntity> {
 
             preparedStatement.executeUpdate();
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("机房数据写入MySQL失败", e);
         }
     }
 

@@ -34,6 +34,7 @@ import javax.servlet.ServletContextListener;
  */
 public final class ContextListener
     implements ServletContextAttributeListener, ServletContextListener {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ContextListener.class);
 
 
     // ----------------------------------------------------- Instance Variables
@@ -131,7 +132,7 @@ public final class ContextListener
         if (context != null) {
             context.log("ContextListener: " + message);
         } else {
-            System.out.println("ContextListener: " + message);
+            log.info("ContextListener: " + message);
         }
 
     }

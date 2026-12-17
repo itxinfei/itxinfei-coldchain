@@ -31,8 +31,9 @@ import javax.servlet.WriteListener;
  * @author Amy Roh
  * @author Dmitri Valdin
  */
-public class CompressionResponseStream extends ServletOutputStream {
-
+public class CompressionResponseStream extends ServletOutputStream 
+{
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(CompressionResponseStream.class);
     // ----------------------------------------------------------- Constructors
 
     /**
@@ -127,7 +128,7 @@ public class CompressionResponseStream extends ServletOutputStream {
         this.compressionThreshold = compressionThreshold;
         buffer = new byte[this.compressionThreshold];
         if (debug > 1) {
-            System.out.println("compressionThreshold is set to "+ this.compressionThreshold);
+            log.info("compressionThreshold is set to {}", this.compressionThreshold);
         }
     }
 
@@ -137,7 +138,7 @@ public class CompressionResponseStream extends ServletOutputStream {
     protected void setCompressionBuffer(int compressionBuffer) {
         this.compressionBuffer = compressionBuffer;
         if (debug > 1) {
-            System.out.println("compressionBuffer is set to "+ this.compressionBuffer);
+            log.info("compressionBuffer is set to {}", this.compressionBuffer);
         }
     }
 
@@ -149,8 +150,7 @@ public class CompressionResponseStream extends ServletOutputStream {
     public void setCompressionMimeTypes(String[] compressionMimeTypes) {
         this.compressionMimeTypes = compressionMimeTypes;
         if (debug > 1) {
-            System.out.println("compressionMimeTypes is set to " +
-                    Arrays.toString(this.compressionMimeTypes));
+            log.info("compressionMimeTypes is set to {}", Arrays.toString(this.compressionMimeTypes));
         }
     }
 
@@ -162,7 +162,7 @@ public class CompressionResponseStream extends ServletOutputStream {
     public void close() throws IOException {
 
         if (debug > 1) {
-            System.out.println("close() @ CompressionResponseStream");
+            log.info("close() @ CompressionResponseStream");
         }
         if (closed) {
             throw new IOException("This output stream has already been closed");
@@ -177,7 +177,7 @@ public class CompressionResponseStream extends ServletOutputStream {
                 if (debug > 2) {
                     System.out.print("output.write(");
                     System.out.write(buffer, 0, bufferCount);
-                    System.out.println(")");
+                    log.info(")");
                 }
                 output.write(buffer, 0, bufferCount);
                 bufferCount = 0;
@@ -198,7 +198,7 @@ public class CompressionResponseStream extends ServletOutputStream {
     public void flush() throws IOException {
 
         if (debug > 1) {
-            System.out.println("flush() @ CompressionResponseStream");
+            log.info("flush() @ CompressionResponseStream");
         }
         if (closed) {
             throw new IOException("Cannot flush a closed output stream");
@@ -213,11 +213,11 @@ public class CompressionResponseStream extends ServletOutputStream {
     public void flushToGZip() throws IOException {
 
         if (debug > 1) {
-            System.out.println("flushToGZip() @ CompressionResponseStream");
+            log.info("flushToGZip() @ CompressionResponseStream");
         }
         if (bufferCount > 0) {
             if (debug > 1) {
-                System.out.println("flushing out to GZipStream, bufferCount = " + bufferCount);
+                log.info("flushing out to GZipStream, bufferCount = {}", bufferCount);
             }
             writeToGZip(buffer, 0, bufferCount);
             bufferCount = 0;
@@ -236,7 +236,7 @@ public class CompressionResponseStream extends ServletOutputStream {
     public void write(int b) throws IOException {
 
         if (debug > 1) {
-            System.out.println("write "+b+" in CompressionResponseStream ");
+            log.info("write {} in CompressionResponseStream ", b);
         }
         if (closed) {
             throw new IOException("Cannot write to a closed output stream");
@@ -302,12 +302,12 @@ public class CompressionResponseStream extends ServletOutputStream {
     public void write(byte b[], int off, int len) throws IOException {
 
         if (debug > 1) {
-            System.out.println("write, bufferCount = " + bufferCount + " len = " + len + " off = " + off);
+            log.info("write, bufferCount = {} len = {} off = {}", bufferCount, len, off);
         }
         if (debug > 2) {
             System.out.print("write(");
             System.out.write(b, off, len);
-            System.out.println(")");
+            log.info(")");
         }
 
         if (closed) {
@@ -342,16 +342,16 @@ public class CompressionResponseStream extends ServletOutputStream {
     public void writeToGZip(byte b[], int off, int len) throws IOException {
 
         if (debug > 1) {
-            System.out.println("writeToGZip, len = " + len);
+            log.info("writeToGZip, len = {}", len);
         }
         if (debug > 2) {
             System.out.print("writeToGZip(");
             System.out.write(b, off, len);
-            System.out.println(")");
+            log.info(")");
         }
         if (gzipstream == null) {
             if (debug > 1) {
-                System.out.println("new GZIPOutputStream");
+                log.info("new GZIPOutputStream");
             }
 
             boolean alreadyCompressed = false;
@@ -360,11 +360,11 @@ public class CompressionResponseStream extends ServletOutputStream {
                 if (contentEncoding.contains("gzip")) {
                     alreadyCompressed = true;
                     if (debug > 0) {
-                        System.out.println("content is already compressed");
+                        log.info("content is already compressed");
                     }
                 } else {
                     if (debug > 0) {
-                        System.out.println("content is not compressed yet");
+                        log.info("content is not compressed yet");
                     }
                 }
             }
@@ -375,11 +375,11 @@ public class CompressionResponseStream extends ServletOutputStream {
                 if (startsWithStringArray(compressionMimeTypes, response.getContentType())) {
                     compressibleMimeType = true;
                     if (debug > 0) {
-                        System.out.println("mime type " + response.getContentType() + " is compressible");
+                        log.info("mime type {} is compressible", response.getContentType());
                     }
                 } else {
                     if (debug > 0) {
-                        System.out.println("mime type " + response.getContentType() + " is not compressible");
+                        log.info("mime type {} is not compressible", response.getContentType());
                     }
                 }
             }

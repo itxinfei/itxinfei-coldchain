@@ -1,6 +1,6 @@
 package com.itxinfei.coldchain.jobs.service;
 
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 import com.itxinfei.coldchain.common.job.entity.ScheduleJobLogEntity;
 import com.itxinfei.coldchain.common.utils.PageUtils;
 
