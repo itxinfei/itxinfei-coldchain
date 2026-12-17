@@ -18,6 +18,8 @@
     <properties>
         <java.version>25</java.version>
         <spring-cloud.version>2025.1.5</spring-cloud.version>
+        <!-- Spring Cloud Alibaba（Nacos 注册中心，替代已移除的 Netflix Eureka；与 logistics 等仓同版） -->
+        <spring-cloud-alibaba.version>2025.1.0.0</spring-cloud-alibaba.version>
     </properties>
     <dependencyManagement>
         <dependencies>
@@ -25,6 +27,14 @@
                 <groupId>org.springframework.cloud</groupId>
                 <artifactId>spring-cloud-dependencies</artifactId>
                 <version>${spring-cloud.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <!-- Spring Cloud Alibaba（Nacos 注册/配置，版本由该 BOM 统一管理） -->
+            <dependency>
+                <groupId>com.alibaba.cloud</groupId>
+                <artifactId>spring-cloud-alibaba-dependencies</artifactId>
+                <version>${spring-cloud-alibaba.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
