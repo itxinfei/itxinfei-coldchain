@@ -5,7 +5,7 @@ import lombok.Data;
 import java.io.Serializable;
 
 /**
- * @author Administrator
+ * @author itxinfei
  */
 @Data
 public class MessageEntity implements Serializable {

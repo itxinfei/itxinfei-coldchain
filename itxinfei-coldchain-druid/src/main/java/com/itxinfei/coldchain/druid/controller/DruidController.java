@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * @author Administrator
+ * @author itxinfei
  */
 @RestController
 @RequestMapping("apache-druid/query")

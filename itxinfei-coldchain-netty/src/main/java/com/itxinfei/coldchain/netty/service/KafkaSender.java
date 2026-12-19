@@ -5,7 +5,7 @@ import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Component;
 
 /**
- * @author Administrator
+ * @author itxinfei
  */
 @Component
 public class KafkaSender 

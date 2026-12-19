@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import java.util.Map;
 
 /**
- * @author Administrator
+ * @author itxinfei
  */
 public interface DruidService {
     /**

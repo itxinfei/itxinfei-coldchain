@@ -6,7 +6,7 @@ import org.springframework.cloud.netflix.eureka.server.EnableEurekaServer;
 
 /**
  * 服务注册中心（cold-eureka）
- * @author Administrator
+ * @author itxinfei
  */
 @SpringBootApplication
 @EnableEurekaServer
