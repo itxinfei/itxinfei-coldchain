@@ -1,13 +1,13 @@
 <template>
   <div class="app-container">
     <div class="topLable">
-      <div class="tit"><i class="icon">&#xe610;</i> <span >仓库实时数据</span> <span class="time">{{time}} 秒后自动刷新</span></div>
+      <div class="tit"><i class="icon">&#xe610;</i> <span >仓库实时数据</span> <span class="time">{{ time }} 秒后自动刷新</span></div>
       <div class="info">
-        <div :class="{butItem: true, active: act === '0'}"  @click="seachCondition('st', '0')">全部 35</div>
-        <div :class="{butItem: true, active: act === '1'}"  @click="seachCondition('st', '1')">合格 35</div>
-        <div :class="{butItem: true, active: act === '2'}"  @click="seachCondition('st', '2')">报警中 35</div>
-        <div :class="{butItem: true, active: act === '3'}"  @click="seachCondition('st', '3')">未监控 35</div>
-        <el-select class="select" v-model="companyId"  @change="seachCondition('com','0')" size="mini" filterable placeholder="企业仓库">
+        <div :class="{ butItem: true, active: act === '0' }"  @click="seachCondition('st', '0')">全部 35</div>
+        <div :class="{ butItem: true, active: act === '1' }"  @click="seachCondition('st', '1')">合格 35</div>
+        <div :class="{ butItem: true, active: act === '2' }"  @click="seachCondition('st', '2')">报警中 35</div>
+        <div :class="{ butItem: true, active: act === '3' }"  @click="seachCondition('st', '3')">未监控 35</div>
+        <el-select class="select" v-model="companyId"  @change="seachCondition('com', '0')" size="mini" filterable placeholder="企业仓库">
           <el-option
             v-for="item in options"
             :key="item.id"
@@ -19,10 +19,10 @@
     </div>
     <div class="content">
       <div class="itemBox">
-        <div class="items" v-for="item in list" v-bind:key="item.id">
-          <div :class="{tit: true, 'titbg': item.state == 0}"><span>{{item.housename}}</span> <i v-if="item.state != 0" class="icon" @click="actionHandle(item.id)" style="font-size: 16px;color:#186bd0;cursor: pointer;">&#xe605;</i> </div>
-          <div class="tem"><span><i class="icon" style="font-size: 18px">&#xe88c;</i> <span :class="{'col': item.state == 1}">{{item.tem}}</span> ℃</span> <span>{{item.mintem}}/{{item.maxtem}}</span></div>
-          <div class="hum"><span><i class="icon">&#xeb3a;</i> <span :class="{'col': item.state == 2}">{{item.hum}}</span> %</span> <span>{{item.minhum}}/{{item.maxhum}}</span></div>
+        <div class="items" v-for="item in list" :key="item.id">
+          <div :class="{ tit: true, 'titbg': item.state == 0 }"><span>{{ item.housename }}</span> <i v-if="item.state != 0" class="icon" @click="actionHandle(item.id)" style="font-size: 16px;color:#186bd0;cursor: pointer;">&#xe605;</i> </div>
+          <div class="tem"><span><i class="icon" style="font-size: 18px">&#xe88c;</i> <span :class="{ 'col': item.state == 1 }">{{ item.tem }}</span> ℃</span> <span>{{ item.mintem }}/{{ item.maxtem }}</span></div>
+          <div class="hum"><span><i class="icon">&#xeb3a;</i> <span :class="{ 'col': item.state == 2 }">{{ item.hum }}</span> %</span> <span>{{ item.minhum }}/{{ item.maxhum }}</span></div>
         </div>
       </div>
       <el-pagination
@@ -34,8 +34,7 @@
         :total="Number(total)">
       </el-pagination>
     </div>
-    <!--新增 修改 主机 -->
-    <el-dialog class="meterAdd" :title="title" :visible.sync="dialogFormVisible">
+    <el-dialog class="meterAdd" :title="title" v-model="dialogFormVisible">
       <el-form :model="form" :inline="true"  size="mini">
         <el-form-item label="处理方式" :label-width="formLabelWidth">
           <el-select v-model="form.operation" placeholder="请选择处理方式">
@@ -46,113 +45,123 @@
           </el-select>
         </el-form-item>
       </el-form>
-      <div slot="footer" class="dialog-footer">
+      <template #footer class="dialog-footer">
         <el-button type="primary" @click="submitHandle">保存</el-button>
-      </div>
+      </template>
     </el-dialog>
   </div>
 </template>
 
-<script lang="ts">
-import { Component, Vue } from 'vue-property-decorator'
+<script setup lang="ts">
+import { onBeforeUnmount, onMounted, reactive, ref } from 'vue'
+import { useRoute } from 'vue-router'
+import { ElMessage } from 'element-plus'
 import { getStorehouseMonitor, setOperation } from '@/api/monitor'
 import { getCompanyList } from '@/api/admin'
 import { IListData } from '@/api/types'
 
-@Component({
-  name: 'storehouse'
+const route = useRoute()
+const list = ref<IListData[]>([])
+const total = ref(0)
+const listLoading = ref(true)
+const companyId = ref('')
+const dialogFormVisible = ref(false)
+const time = ref(60)
+const act = ref('0')
+const options = ref<{ id: number; company: string }[]>([])
+const actionId = ref('')
+const title = '报警处理措施'
+const listQuery = reactive({
+  page: 1,
+  pagesize: 10,
+  companyId: '0',
+  state: 0
 })
-export default class extends Vue {
-  private list: IListData[] = []
-  private total: number = 0
-  private listLoading = true
-  private companyId = ''
-  private dialogFormVisible = false
-  private time:number = 60
-  private act:string = '0'
-  private options = []
-  private actionId: string = ''
-  private value= ''
-  private title = '报警处理措施'
-  private listQuery = {
-    page: 1,
-    pagesize: 10,
-    companyId: '0',
-    state: 0
-  }
-  private initForm = {
-    operation: ''
-  }
-  private formLabelWidth = '120px'
-  private form = { ...this.initForm }
-  created() {
-    this.listQuery.companyId = String(this.$route.query.id == undefined?"":this.$route.query.id )
-    this.listQuery.pagesize = 1000
-    this.getList()
-    this.getCompany()
-    let _this = this
-    let time = setInterval(() => {
-      if (_this.time <= 0) {
-        this.getList()
-        _this.time = 60
-      } else {
-        _this.time--
-      }
-    }, 1000)
-  }
-  private async submitHandle() {
-    if (this.form.operation) {
-      const { data } = await setOperation({ id: this.actionId, ...this.form })
-      this.$message({
-        type: 'success',
-        message: '处理成功!'
-      })
-      this.getList()
-      this.dialogFormVisible = false
-    } else {
-      this.$message({
-        type: 'success',
-        message: '请选择处理方法!'
-      })
-    }
-  }
-  private async getList() {
-    this.listLoading = true
-    const { data } = await getStorehouseMonitor(this.listQuery)
-    this.total = data.total
-    this.list = data.items
-    this.listLoading = false
-  }
-  private async getCompany() {
-    const queryData = {
-      page: 1,
-      pagesize: 100
-    }
-    const { data } = await getCompanyList(queryData)
-    this.options = data.items
+const form = reactive({
+  operation: ''
+})
+const formLabelWidth = '120px'
+let timer: ReturnType<typeof setInterval> | null = null
 
-    this.companyId = String(this.$route.query.id)
-  }
-  private async handleCurrentChange(page:number) {
-    this.listQuery.page = page
-    this.getList()
-  }
-  private actionHandle(id: string) {
-    this.actionId = id
-    this.dialogFormVisible = true
-  }
-  private async seachCondition(st:string, dat:any) {
-    if (st == 'com') {
-      this.listQuery.companyId = this.companyId
+onMounted(() => {
+  listQuery.companyId = String(route.query.id == undefined ? '' : route.query.id)
+  listQuery.pagesize = 1000
+  getList()
+  getCompany()
+  timer = setInterval(() => {
+    if (time.value <= 0) {
+      getList()
+      time.value = 60
+    } else {
+      time.value--
     }
-    if (st == 'st') {
-      this.listQuery.state = dat
-      this.act = String(dat)
-    }
-    this.getList()
+  }, 1000)
+})
+
+onBeforeUnmount(() => {
+  if (timer) {
+    clearInterval(timer)
+    timer = null
+  }
+})
+
+async function submitHandle() {
+  if (form.operation) {
+    const { data } = await setOperation({ id: actionId.value, ...form })
+    ElMessage({
+      type: 'success',
+      message: '处理成功!'
+    })
+    getList()
+    dialogFormVisible.value = false
+  } else {
+    ElMessage({
+      type: 'success',
+      message: '请选择处理方法!'
+    })
   }
 }
+
+async function getList() {
+  listLoading.value = true
+  const { data } = await getStorehouseMonitor(listQuery)
+  total.value = data.total
+  list.value = data.items
+  listLoading.value = false
+}
+
+async function getCompany() {
+  const queryData = {
+    page: 1,
+    pagesize: 100
+  }
+  const { data } = await getCompanyList(queryData)
+  options.value = data.items
+  companyId.value = String(route.query.id)
+}
+
+function handleCurrentChange(page: number) {
+  listQuery.page = page
+  getList()
+}
+
+function actionHandle(id: string) {
+  actionId.value = id
+  dialogFormVisible.value = true
+}
+
+async function seachCondition(st: string, dat: string | number) {
+  if (st == 'com') {
+    listQuery.companyId = companyId.value
+  }
+  if (st == 'st') {
+    listQuery.state = Number(dat)
+    act.value = String(dat)
+  }
+  getList()
+}
 </script>
+
 <style lang="scss" scoped>
   .app-container{
     border-top: solid 1px #6fa5e7;

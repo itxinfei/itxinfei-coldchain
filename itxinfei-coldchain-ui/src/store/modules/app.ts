@@ -1,65 +1,39 @@
-import { VuexModule, Module, Mutation, Action, getModule } from 'vuex-module-decorators'
+import { ref, reactive } from 'vue'
+import { defineStore } from 'pinia'
 import { getSidebarStatus, setSidebarStatus } from '@/utils/cookies'
-import store from '@/store'
 
 export enum DeviceType {
   Mobile,
   Desktop,
 }
 
-export interface IAppState {
-  device: DeviceType
-  sidebar: {
-    opened: boolean
-    withoutAnimation: boolean
-  }
+interface SidebarState {
+  opened: boolean
+  withoutAnimation: boolean
 }
 
-@Module({ dynamic: true, store, name: 'app' })
-class App extends VuexModule implements IAppState {
-  public sidebar = {
+export const useAppStore = defineStore('app', () => {
+  const sidebar = reactive<SidebarState>({
     opened: getSidebarStatus() !== 'closed',
     withoutAnimation: false
-  }
-  public device = DeviceType.Desktop
+  })
+  const device = ref<DeviceType>(DeviceType.Desktop)
 
-  @Mutation
-  private TOGGLE_SIDEBAR(withoutAnimation: boolean) {
-    this.sidebar.opened = !this.sidebar.opened
-    this.sidebar.withoutAnimation = withoutAnimation
-    if (this.sidebar.opened) {
-      setSidebarStatus('opened')
-    } else {
-      setSidebarStatus('closed')
-    }
+  function toggleSidebar(withoutAnimation: boolean) {
+    sidebar.opened = !sidebar.opened
+    sidebar.withoutAnimation = withoutAnimation
+    setSidebarStatus(sidebar.opened ? 'opened' : 'closed')
   }
 
-  @Mutation
-  private CLOSE_SIDEBAR(withoutAnimation: boolean) {
-    this.sidebar.opened = false
-    this.sidebar.withoutAnimation = withoutAnimation
+  function closeSidebar(withoutAnimation: boolean) {
+    sidebar.opened = false
+    sidebar.withoutAnimation = withoutAnimation
     setSidebarStatus('closed')
   }
 
-  @Mutation
-  private TOGGLE_DEVICE(device: DeviceType) {
-    this.device = device
+  function toggleDevice(d: DeviceType) {
+    device.value = d
   }
 
-  @Action
-  public ToggleSideBar(withoutAnimation: boolean) {
-    this.TOGGLE_SIDEBAR(withoutAnimation)
-  }
-
-  @Action
-  public CloseSideBar(withoutAnimation: boolean) {
-    this.CLOSE_SIDEBAR(withoutAnimation)
-  }
-
-  @Action
-  public ToggleDevice(device: DeviceType) {
-    this.TOGGLE_DEVICE(device)
-  }
-}
-
-export const AppModule = getModule(App)
+  return { sidebar, device, toggleSidebar, closeSidebar, toggleDevice }
+})

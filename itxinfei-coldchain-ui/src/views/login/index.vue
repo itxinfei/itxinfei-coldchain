@@ -1,7 +1,7 @@
 <template>
   <div class="login-container">
     <el-form
-      ref="loginForm"
+      ref="loginFormRef"
       :model="loginForm"
       :rules="loginRules"
       class="login-form"
@@ -14,152 +14,151 @@
         </div>
       </div>
       <div class="logForm">
-      <el-form-item prop="username">
-        <span class="svg-container">
-          <svg-icon name="user" />
-        </span>
-        <el-input
-          ref="username"
-          v-model="loginForm.username"
-          name="username"
-          type="text"
-          placeholder="请输入用户名"
-        />
-      </el-form-item>
+        <el-form-item prop="username">
+          <span class="svg-container">
+            <svg-icon name="user" />
+          </span>
+          <el-input
+            ref="usernameRef"
+            v-model="loginForm.username"
+            name="username"
+            type="text"
+            placeholder="请输入用户名"
+          />
+        </el-form-item>
 
-      <el-form-item prop="password">
-        <span class="svg-container">
-          <svg-icon name="password" />
-        </span>
-        <el-input
-          :key="passwordType"
-          ref="password"
-          v-model="loginForm.password"
-          :type="passwordType"
-          placeholder="请输入密码"
-          name="password"
-          autocomplete="on"
-          @keyup.enter.native="handleLogin"
-        />
-        <span
-          class="show-pwd"
-          @click="showPwd"
+        <el-form-item prop="password">
+          <span class="svg-container">
+            <svg-icon name="password" />
+          </span>
+          <el-input
+            :key="passwordType"
+            ref="passwordRef"
+            v-model="loginForm.password"
+            :type="passwordType"
+            placeholder="请输入密码"
+            name="password"
+            autocomplete="on"
+            @keyup.enter="handleLogin"
+          />
+          <span
+            class="show-pwd"
+            @click="showPwd"
+          >
+            <svg-icon :name="passwordType === 'password' ? 'eye-off' : 'eye-on'" />
+          </span>
+        </el-form-item>
+
+        <el-button
+          :loading="loading"
+          type="primary"
+          style="width:100%; margin-bottom:30px;"
+          @click.prevent="handleLogin"
         >
-          <svg-icon :name="passwordType === 'password' ? 'eye-off' : 'eye-on'" />
-        </span>
-      </el-form-item>
-
-      <el-button
-        :loading="loading"
-        type="primary"
-        style="width:100%; margin-bottom:30px;"
-        @click.native.prevent="handleLogin"
-      >
-        登录
-      </el-button>
+          登录
+        </el-button>
       </div>
     </el-form>
   </div>
 </template>
 
-<script lang="ts">
-import { Component, Vue, Watch } from 'vue-property-decorator'
-import { Route } from 'vue-router'
-import { Dictionary } from 'vuex'
-import { Form as ElForm, Input } from 'element-ui'
-import { UserModule } from '@/store/modules/user'
+<script setup lang="ts">
+import { onMounted, reactive, ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import type { FormInstance, InputInstance } from 'element-plus'
+import { useUserStore } from '@/store/modules/user'
 import { isValidUsername } from '@/utils/validate'
 
-@Component({
-  name: 'Login'
+const userStore = useUserStore()
+const route = useRoute()
+const router = useRouter()
+
+const loginFormRef = ref<FormInstance>()
+const usernameRef = ref<InputInstance>()
+const passwordRef = ref<InputInstance>()
+
+const validateUsername = (rule: unknown, value: string, callback: (error?: Error) => void) => {
+  if (!isValidUsername(value)) {
+    callback(new Error('Please enter the correct user name'))
+  } else {
+    callback()
+  }
+}
+
+const validatePassword = (rule: unknown, value: string, callback: (error?: Error) => void) => {
+  if (value.length < 5) {
+    callback(new Error('The password can not be less than 5 digits'))
+  } else {
+    callback()
+  }
+}
+
+const loginForm = reactive({
+  username: 'admin',
+  password: 'admin123'
 })
-export default class extends Vue {
-  private validateUsername = (rule: any, value: string, callback: Function) => {
-    if (!isValidUsername(value)) {
-      callback(new Error('Please enter the correct user name'))
+
+const loginRules = {
+  username: [{ validator: validateUsername, trigger: 'blur' }],
+  password: [{ validator: validatePassword, trigger: 'blur' }]
+}
+
+const passwordType = ref('password')
+const loading = ref(false)
+const redirect = ref<string>()
+const otherQuery = ref<Record<string, string>>({})
+
+watch(() => route, (route) => {
+  const query = route.query as Record<string, string>
+  if (query) {
+    redirect.value = query.redirect
+    otherQuery.value = getOtherQuery(query)
+  }
+}, { immediate: true })
+
+onMounted(() => {
+  if (loginForm.username === '') {
+    usernameRef.value?.focus()
+  } else if (loginForm.password === '') {
+    passwordRef.value?.focus()
+  }
+})
+
+function showPwd() {
+  if (passwordType.value === 'password') {
+    passwordType.value = ''
+  } else {
+    passwordType.value = 'password'
+  }
+  passwordRef.value?.focus()
+}
+
+async function handleLogin() {
+  await loginFormRef.value?.validate(async (valid: boolean) => {
+    if (valid) {
+      loading.value = true
+      await userStore.login(loginForm)
+      router.push({
+        path: redirect.value || '/',
+        query: otherQuery.value
+      })
     } else {
-      callback()
+      return false
     }
-  }
-  private validatePassword = (rule: any, value: string, callback: Function) => {
-    if (value.length < 5) {
-      callback(new Error('The password can not be less than 5 digits'))
-    } else {
-      callback()
+  })
+}
+
+function getOtherQuery(query: Record<string, string>) {
+  return Object.keys(query).reduce((acc, cur) => {
+    if (cur !== 'redirect') {
+      acc[cur] = query[cur]
     }
-  }
-  private loginForm = {
-    username: 'admin',
-    password: 'admin123'
-  }
-  private loginRules = {
-    username: [{ validator: this.validateUsername, trigger: 'blur' }],
-    password: [{ validator: this.validatePassword, trigger: 'blur' }]
-  }
-  private passwordType = 'password'
-  private loading = false
-  private showDialog = false
-  private redirect?: string
-  private otherQuery: Dictionary<string> = {}
-
-  @Watch('$route', { immediate: true })
-  private onRouteChange(route: Route) {
-    // TODO: remove the "as Dictionary<string>" hack after v4 release for vue-router
-    // See https://github.com/vuejs/vue-router/pull/2050 for details
-    const query = route.query as Dictionary<string>
-    if (query) {
-      this.redirect = query.redirect
-      this.otherQuery = this.getOtherQuery(query)
-    }
-  }
-
-  mounted() {
-    if (this.loginForm.username === '') {
-      (this.$refs.username as Input).focus()
-    } else if (this.loginForm.password === '') {
-      (this.$refs.password as Input).focus()
-    }
-  }
-
-  private showPwd() {
-    if (this.passwordType === 'password') {
-      this.passwordType = ''
-    } else {
-      this.passwordType = 'password'
-    }
-    this.$nextTick(() => {
-      (this.$refs.password as Input).focus()
-    })
-  }
-
-  private handleLogin() {
-    (this.$refs.loginForm as ElForm).validate(async(valid: boolean) => {
-      if (valid) {
-        this.loading = true
-        await UserModule.Login(this.loginForm)
-        this.$router.push({
-          path: this.redirect || '/',
-          query: this.otherQuery
-        })
-      } else {
-        return false
-      }
-    })
-  }
-
-  private getOtherQuery(query: Dictionary<string>) {
-    return Object.keys(query).reduce((acc, cur) => {
-      if (cur !== 'redirect') {
-        acc[cur] = query[cur]
-      }
-      return acc
-    }, {} as Dictionary<string>)
-  }
+    return acc
+  }, {} as Record<string, string>)
 }
 </script>
 
 <style lang="scss">
-// References: https://www.zhangxinxu.com/wordpress/2018/01/css-caret-color-first-line/
 @supports (-webkit-mask: none) and (not (cater-color: $loginCursorColor)) {
   .login-container .el-input {
     input { color: $loginCursorColor; }

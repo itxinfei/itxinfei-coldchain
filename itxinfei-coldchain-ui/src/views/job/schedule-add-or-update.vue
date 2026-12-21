@@ -2,8 +2,8 @@
   <el-dialog
     :title="!dataForm.id ? '新增' : '修改'"
     :close-on-click-modal="false"
-    :visible.sync="visible">
-    <el-form :model="dataForm" :rules="dataRule" ref="dataForm" @keyup.enter.native="dataFormSubmit()" label-width="100px">
+    v-model="visible">
+    <el-form :model="dataForm" :rules="dataRule" ref="dataFormRef" @keyup.enter="dataFormSubmit()" label-width="100px">
       <el-form-item label="bean名称" prop="beanName">
         <el-input v-model="dataForm.beanName" placeholder="spring bean名称, 如: testTask"></el-input>
       </el-form-item>
@@ -20,95 +20,93 @@
         <el-input v-model="dataForm.remark" placeholder="备注"></el-input>
       </el-form-item>
     </el-form>
-    <span slot="footer" class="dialog-footer">
+    <template #footer class="dialog-footer">
       <el-button @click="visible = false">取消</el-button>
       <el-button type="primary" @click="dataFormSubmit()">确定</el-button>
-    </span>
+    </template>
   </el-dialog>
 </template>
 
-<script>
-  import { getJobList, getJob, saveJob, updateJob, deleteJob, runJob, pauseJob, resumeJob, jobLogList, jobLog } from '@/api/admin'
-  export default {
-    data () {
-      return {
-        visible: false,
-        dataForm: {
-          id: 0,
-          beanName: '',
-          methodName: '',
-          params: '',
-          cronExpression: '',
-          remark: '',
-          status: 0
-        },
-        dataRule: {
-          beanName: [
-            { required: true, message: '用户名不能为空', trigger: 'blur' }
-          ],
-          methodName: [
-            { required: true, message: '方法名称不能为空', trigger: 'blur' }
-          ],
-          cronExpression: [
-            { required: true, message: 'cron表达式不能为空', trigger: 'blur' }
-          ]
-        }
-      }
-    },
-    methods: {
-      init (id) {
-        this.dataForm.id = id || 0
-        this.visible = true
-        this.$nextTick(() => {
-          this.$refs['dataForm'].resetFields()
-          if (this.dataForm.id) {
-            getJob(this.dataForm.id).then(res => {
-              if (res && res.data.code === 0) {
-                this.dataForm.beanName = res.data.schedule.beanName
-                this.dataForm.methodName = res.data.schedule.methodName
-                this.dataForm.params = res.data.schedule.params
-                this.dataForm.cronExpression = res.data.schedule.cronExpression
-                this.dataForm.remark = res.data.schedule.remark
-                this.dataForm.status = res.data.schedule.status
-              }
-            })
-          }
-        })
-      },
-      // 表单提交
-      dataFormSubmit () {
-        this.$refs['dataForm'].validate((valid) => {
-          if (valid) {
-            var params = {
-              'jobId': this.dataForm.id || undefined,
-              'beanName': this.dataForm.beanName,
-              'methodName': this.dataForm.methodName,
-              'params': this.dataForm.params,
-              'cronExpression': this.dataForm.cronExpression,
-              'remark': this.dataForm.remark,
-              'status': !this.dataForm.id ? undefined : this.dataForm.status
-            }
+<script setup lang="ts">
+import { reactive, ref } from 'vue'
+import { ElMessage } from 'element-plus'
+import { getJob, saveJob } from '@/api/admin'
 
-            console.log(params)
-            saveJob(params).then( res => {
-              console.log(res)
-              if (res && res.data.code === 0) {
-                this.$message({
-                  message: '操作成功',
-                  type: 'success',
-                  duration: 1500,
-                  onClose: () => {
-                    this.visible = false
-                    this.$emit('refreshDataList')
-                  }
-                })
-              } else {
-                this.$message.error(res.data.msg)
-              }
-            })
-          }
-        })
+const emit = defineEmits<{
+  (e: 'refreshDataList'): void
+}>()
+
+const visible = ref(false)
+const dataFormRef = ref()
+const dataForm = reactive({
+  id: 0,
+  beanName: '',
+  methodName: '',
+  params: '',
+  cronExpression: '',
+  remark: '',
+  status: 0
+})
+const dataRule = {
+  beanName: [
+    { required: true, message: '用户名不能为空', trigger: 'blur' }
+  ],
+  methodName: [
+    { required: true, message: '方法名称不能为空', trigger: 'blur' }
+  ],
+  cronExpression: [
+    { required: true, message: 'cron表达式不能为空', trigger: 'blur' }
+  ]
+}
+
+function init(id: number) {
+  dataForm.id = id || 0
+  visible.value = true
+  dataFormRef.value?.resetFields()
+  if (dataForm.id) {
+    getJob(dataForm.id).then((res) => {
+      if (res && res.data.code === 0) {
+        dataForm.beanName = res.data.schedule.beanName
+        dataForm.methodName = res.data.schedule.methodName
+        dataForm.params = res.data.schedule.params
+        dataForm.cronExpression = res.data.schedule.cronExpression
+        dataForm.remark = res.data.schedule.remark
+        dataForm.status = res.data.schedule.status
       }
-    }
+    })
   }
+}
+
+function dataFormSubmit() {
+  dataFormRef.value?.validate((valid: boolean) => {
+    if (valid) {
+      const params = {
+        jobId: dataForm.id || undefined,
+        beanName: dataForm.beanName,
+        methodName: dataForm.methodName,
+        params: dataForm.params,
+        cronExpression: dataForm.cronExpression,
+        remark: dataForm.remark,
+        status: !dataForm.id ? undefined : dataForm.status
+      }
+      saveJob(params).then((res) => {
+        if (res && res.data.code === 0) {
+          ElMessage({
+            message: '操作成功',
+            type: 'success',
+            duration: 1500,
+            onClose: () => {
+              visible.value = false
+              emit('refreshDataList')
+            }
+          })
+        } else {
+          ElMessage.error(res.data.msg)
+        }
+      })
+    }
+  })
+}
+
+defineExpose({ init })
 </script>

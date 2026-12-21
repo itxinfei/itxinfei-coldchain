@@ -27,48 +27,32 @@
   </div>
 </template>
 
-<script lang="ts">
-import { Component, Vue } from 'vue-property-decorator'
-import { AppModule } from '@/store/modules/app'
-import { UserModule } from '@/store/modules/user'
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useRouter, useRoute } from 'vue-router'
+import { useAppStore } from '@/store/modules/app'
+import { useUserStore } from '@/store/modules/user'
 import Breadcrumb from '@/components/Breadcrumb/index.vue'
 import Hamburger from '@/components/Hamburger/index.vue'
 
-@Component({
-  name: 'Navbar',
-  components: {
-    Breadcrumb,
-    Hamburger
-  }
-})
-export default class extends Vue {
-  get sidebar() {
-    return AppModule.sidebar
-  }
+const appStore = useAppStore()
+const userStore = useUserStore()
+const router = useRouter()
+const route = useRoute()
 
-  get device() {
-    return AppModule.device.toString()
-  }
+const sidebar = appStore.sidebar
+const avatar = computed(() => userStore.avatar)
+const company = computed(() => userStore.company)
 
-  get avatar() {
-    return UserModule.avatar
-  }
-  get company() {
-    return UserModule.company
-  }
-  private toggleSideBar() {
-    AppModule.ToggleSideBar(false)
-  }
-  private userInfo() {
-    const userInfo = UserModule.GetUserInfo()
-  }
-  created() {
-    this.userInfo()
-  }
-  private async logout() {
-    await UserModule.LogOut()
-    this.$router.push(`/login?redirect=${this.$route.fullPath}`)
-  }
+function toggleSideBar() {
+  appStore.toggleSidebar(false)
+}
+
+userStore.getUserInfo()
+
+async function logout() {
+  await userStore.logout()
+  router.push(`/login?redirect=${route.fullPath}`)
 }
 </script>
 

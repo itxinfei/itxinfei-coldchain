@@ -9,11 +9,11 @@
     </div>
     <div class="content">
       <el-table v-loading="listLoading" :data="list" element-loading-text="Loading" style="width: 100%">
-        <el-table-column align="center" label="序号" width="50" >
-          <template slot-scope="scope"> {{ scope.$index+1 }} </template>
+        <el-table-column align="center" label="序号" width="50">
+          <template #default="scope"> {{ scope.$index + 1 }} </template>
         </el-table-column>
-        <el-table-column label="库房类型" prop="housetype" >
-          <template slot-scope="scope"> {{ scope.row.housetype == 1 ? '冷库': scope.row.housetype == 2 ? '恒温仓' : '--'}} </template>
+        <el-table-column label="库房类型" prop="housetype">
+          <template #default="scope"> {{ scope.row.housetype == 1 ? '冷库' : scope.row.housetype == 2 ? '恒温仓' : '--' }} </template>
         </el-table-column>
         <el-table-column label="库房编号" prop="housecode" />
         <el-table-column label="库房名称" prop="housename" />
@@ -23,10 +23,10 @@
         <el-table-column label="库房地址" prop="houseaddress" align="center" />
         <el-table-column label="面积" align="center" prop="areasize" width="80" />
         <el-table-column label="状态" prop="housestatus"  width="50" align="center">
-          <template slot-scope="scope"> {{ scope.row.housestatus == 0 ? '空仓': scope.row.housestatus == 1 ? '正常' : '--'}} </template>
+          <template #default="scope"> {{ scope.row.housestatus == 0 ? '空仓' : scope.row.housestatus == 1 ? '正常' : '--' }} </template>
         </el-table-column>
         <el-table-column label="操作" prop="" align="center" width="150">
-          <template slot-scope="scope">
+          <template #default="scope">
             <span class="action" @click="changeHandel(scope.row)"> 修改 </span>
             <span class="action" @click="delHandel(scope.row.id)"> 删除 </span>
           </template>
@@ -40,9 +40,8 @@
         :total="Number(total)">
       </el-pagination>
     </div>
-    <!--新增 修改 库房 -->
-    <el-dialog class="meterAdd" :title="title" :visible.sync="dialogFormVisible">
-      <el-form :model="form" :rules="rules" ref="form"   size="mini">
+    <el-dialog class="meterAdd" :title="title" v-model="dialogFormVisible">
+      <el-form :model="form" :rules="rules" ref="formRef"   size="mini">
         <div style="display: none">
           <el-input type="hidden" v-model="form.companyname" autocomplete="off"></el-input>
         </div>
@@ -50,12 +49,9 @@
           <el-form-item label="仓库编号:" size="mini" prop="housecode" :label-width="formLabelWidth">
             <el-input v-model="form.housecode" autocomplete="off" placeholder="请输入"></el-input>
           </el-form-item>
-          <!--<el-form-item label="所属企业:" size="mini" prop="companyid" :label-width="formLabelWidth">-->
-          <!--<el-input v-model="form.companyid" autocomplete="off" placeholder="请输入所属企业Id"></el-input>-->
-          <!--</el-form-item>-->
           <el-form-item label="企业名称:" prop="companyid" size="mini" :label-width="formLabelWidth">
             <el-select v-model="form.companyid" placeholder="请选择企业">
-              <el-option v-for="item in companyList" :key="item.id" :label="item.company" :value="item.id" @click.native="companyChange(item)"></el-option>
+              <el-option v-for="item in companyList" :key="item.id" :label="item.company" :value="item.id" @click="companyChange(item)"></el-option>
             </el-select>
           </el-form-item>
         </div>
@@ -94,167 +90,159 @@
             <el-input v-model="form.houseaddress" type="textarea" autocomplete="off" placeholder="请输入详细地址"></el-input>
           </el-form-item>
         </div>
-
-
       </el-form>
-      <div slot="footer" class="dialog-footer">
+      <template #footer class="dialog-footer">
         <el-button size="mini" @click="dialogFormVisible = false">取 消</el-button>
         <el-button type="primary" size="mini" @click="submitHandle">保存</el-button>
-      </div>
+      </template>
     </el-dialog>
-
   </div>
 </template>
 
-<script lang="ts">
-  import { Component, Vue } from 'vue-property-decorator'
-  import { getStorehouseList, addStorehouse, putStorehouse, delStorehouseList, getCompanyList} from '@/api/admin'
-  import { IArticleData } from '@/api/types'
-  import { Form } from 'element-ui'
+<script setup lang="ts">
+import { onMounted, reactive, ref } from 'vue'
+import type { FormInstance } from 'element-plus'
+import { ElMessage, ElMessageBox } from 'element-plus'
+import { getStorehouseList, addStorehouse, putStorehouse, delStorehouseList, getCompanyList } from '@/api/admin'
+import { IArticleData } from '@/api/types'
 
-  @Component({
-    name: 'warehouse'
-  })
+const list = ref<IArticleData[]>([])
+const listLoading = ref(true)
+const dialogFormVisible = ref(false)
+const title = ref('新增仓库')
+const total = ref(0)
+const sub = ref('')
+const companyList = ref<IArticleData[]>([])
+const listQuery = reactive({
+  page: 1,
+  pagesize: 10,
+  company: ''
+})
+const initForm = {
+  housecode: '',
+  companyid: '',
+  companyname: '',
+  housetype: '',
+  houseaddress: '',
+  housename: '',
+  housearea: '',
+  principalname: '',
+  principaltel: '',
+  areasize: '',
+  housestatus: ''
+}
+const form = reactive({ ...initForm })
+const formLabelWidth = '120px'
+const rules = {
+  housecode: [
+    { required: true, message: '请输入仓库编号', trigger: 'blur' }
+  ],
+  companyid: [
+    { required: true, message: '请选择所属企业', trigger: 'blur' }
+  ],
+  housename: [
+    { required: true, message: '请输入库房名称', trigger: 'blur' }
+  ],
+  housetype: [
+    { required: true, message: '请选择库房类型', trigger: 'change' }
+  ],
+  housestatus: [
+    { required: true, message: '请选择库房类型', trigger: 'change' }
+  ]
+}
+const formRef = ref<FormInstance>()
 
-  export default class extends Vue {
-    private list: IArticleData[] = []
-    private listLoading = true
-    private dialogFormVisible = false
-    private title = '新增仓库'
-    private total = 0
-    private sub = ''
-    private companyList = []
-    private listQuery = {
-      page: 1,
-      pagesize: 10,
-      company: ''
-    }
-    private initForm = {
-      housecode: '',
-      companyid: '',
-      companyname: '',
-      housetype: '',
-      houseaddress: '',
-      housename: '',
-      housearea: '',
-      principalname: '',
-      principaltel: '',
-      areasize: '',
-      housestatus: ''
-    }
-    private form = {
-      ...this.initForm
-    }
-    private formLabelWidth = '120px'
-    private rules = {
-      housecode: [
-        { required: true, message: '请输入仓库编号', trigger: 'blur' }
-      ],
-      companyid: [
-        { required: true, message: '请选择所属企业', trigger: 'blur' }
-      ],
-      housename: [
-        { required: true, message: '请输入库房名称', trigger: 'blur' }
-      ],
-      housetype: [
-        { required: true, message: '请选择库房类型', trigger: 'change' }
-      ],
-      housestatus: [
-        { required: true, message: '请选择库房类型', trigger: 'change' }
-      ]
-    }
-    created() {
-      this.getList()
-      this.getCompanyList()
-    }
-    // 获取企业列表
-    private async getCompanyList() {
-      const { data } = await getCompanyList(this.listQuery)
-      this.companyList = data.items
-    }
-    //选择公司时，赋值隐藏域
-    private companyChange(data: any) {
-      //console.log(item);
-      this.form.companyname = data.company;
-    }
+onMounted(() => {
+  getList()
+  getCompanyList()
+})
 
-    // 列表数据获取
-    private async getList() {
-      this.listLoading = true
-      const { data } = await getStorehouseList(this.listQuery)
-      this.list = data.items
-      this.total = data.total
-      this.listLoading = false
-    }
-    // 新增 修改
-    private async changeHandel(row:any) {
-      this.dialogFormVisible = true
-      if (row) {
-        this.title = '修改仓库'
-        this.sub = 'put'
-        this.form = row
-      } else {
-        this.title = '新增仓库'
-        this.sub = 'add'
-        this.form = this.initForm
-      }
-    }
-    // 提交
-    private async submitHandle() {
-      (this.$refs.form as Form).validate(async(valid) => {
-        if (valid) {
-          if (this.sub === 'add') {
-            const res = await addStorehouse(this.form)
-            if (res.status === 200) {
-              this.$message({
-                type: 'success',
-                message: '添加成功!'
-              })
-              this.getList()
-            }
-          } else {
-            const res = await putStorehouse(this.form)
-            if (res.status === 200) {
-              this.$message({
-                type: 'success',
-                message: '修改成功!'
-              })
-            }
-            this.getList()
-          }
-          this.dialogFormVisible = false
-        }
-      })
-    }
-    // 删除
-    private async delHandel(id:any) {
-      this.$confirm('确定要删除该仓库？', '提示', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        type: 'warning'
-      }).then(() => {
-        const res = delStorehouseList({ id })
-        if (res) {
-          this.$message({
-            type: 'success',
-            message: '删除成功!'
-          })
-          this.getList()
-        }
-      }).catch(() => {
-        this.$message({
-          type: 'info',
-          message: '已取消删除'
-        })
-      })
-    }
-    // 分页切换
-    private async handleCurrentChange(page:any) {
-      this.listQuery.page = page
-      this.getList()
-    }
+async function getCompanyList() {
+  const { data } = await getCompanyList(listQuery)
+  companyList.value = data.items
+}
+
+function companyChange(data: IArticleData) {
+  form.companyname = data.company
+}
+
+async function getList() {
+  listLoading.value = true
+  const { data } = await getStorehouseList(listQuery)
+  list.value = data.items
+  total.value = data.total
+  listLoading.value = false
+}
+
+function changeHandel(row?: IArticleData) {
+  dialogFormVisible.value = true
+  if (row) {
+    title.value = '修改仓库'
+    sub.value = 'put'
+    Object.assign(form, initForm, row)
+  } else {
+    title.value = '新增仓库'
+    sub.value = 'add'
+    Object.assign(form, initForm)
   }
+}
+
+async function submitHandle() {
+  await formRef.value?.validate(async (valid: boolean) => {
+    if (valid) {
+      if (sub.value === 'add') {
+        const res = await addStorehouse(form)
+        if (res.status === 200) {
+          ElMessage({
+            type: 'success',
+            message: '添加成功!'
+          })
+          getList()
+        }
+      } else {
+        const res = await putStorehouse(form)
+        if (res.status === 200) {
+          ElMessage({
+            type: 'success',
+            message: '修改成功!'
+          })
+        }
+        getList()
+      }
+      dialogFormVisible.value = false
+    }
+  })
+}
+
+async function delHandel(id: number) {
+  try {
+    await ElMessageBox.confirm('确定要删除该仓库？', '提示', {
+      confirmButtonText: '确定',
+      cancelButtonText: '取消',
+      type: 'warning'
+    })
+    const res = delStorehouseList({ id })
+    if (res) {
+      ElMessage({
+        type: 'success',
+        message: '删除成功!'
+      })
+      getList()
+    }
+  } catch {
+    ElMessage({
+      type: 'info',
+      message: '已取消删除'
+    })
+  }
+}
+
+function handleCurrentChange(page: number) {
+  listQuery.page = page
+  getList()
+}
 </script>
+
 <style lang="scss">
   .meterAdd .el-form-item--mini .el-form-item__content{
     width: 150px !important;
@@ -322,7 +310,6 @@
     }
     .add{
       display: block;
-
     }
   }
 </style>

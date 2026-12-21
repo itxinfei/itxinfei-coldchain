@@ -1,32 +1,20 @@
-import Vue from 'vue'
-
+import { createApp } from 'vue'
+import { createPinia } from 'pinia'
+import ElementPlus from 'element-plus'
+import 'element-plus/dist/index.css'
 import 'normalize.css'
-import ElementUI from 'element-ui'
-import SvgIcon from 'vue-svgicon'
-import '@/styles/index.scss'
 
-import App from '@/App.vue'
-import store from '@/store'
-import router from '@/router'
-import '@/icons/components'
+import App from './App.vue'
+import router from './router'
+import IconSvg from './components/IconSvg.vue'
+import '@/styles/index.scss'
 import '@/permission'
 
-import BaiduMap from 'vue-baidu-map'
-Vue.use(BaiduMap, {
-  ak: 'rt7vyWmDWFFptXuZQCheYT14ByL0VGDh'
-})
+const app = createApp(App)
 
-Vue.use(ElementUI)
-Vue.use(SvgIcon, {
-  tagName: 'svg-icon',
-  defaultWidth: '1em',
-  defaultHeight: '1em'
-})
+app.use(createPinia())
+app.use(router)
+app.use(ElementPlus)
+app.component('svg-icon', IconSvg)
 
-Vue.config.productionTip = false
-
-new Vue({
-  router,
-  store,
-  render: (h) => h(App)
-}).$mount('#app')
+app.mount('#app')

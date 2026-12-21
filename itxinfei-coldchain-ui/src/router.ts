@@ -1,8 +1,5 @@
-import Vue from 'vue'
-import Router from 'vue-router'
+import { createRouter, createWebHistory } from 'vue-router'
 import Layout from '@/layout/index.vue'
-
-Vue.use(Router)
 
 /*
   redirect:                      if set to 'noredirect', no redirect action will be trigger when clicking the breadcrumb
@@ -14,8 +11,8 @@ Vue.use(Router)
   }
 */
 
-export default new Router({
-  // mode: 'history',  // Enable this if you need.
+const router = createRouter({
+  history: createWebHistory(import.meta.env.BASE_URL),
   scrollBehavior: (to, from, savedPosition) => {
     if (savedPosition) {
       return savedPosition
@@ -23,16 +20,15 @@ export default new Router({
       return { x: 0, y: 0 }
     }
   },
-  base: process.env.BASE_URL,
   routes: [
     {
       path: '/login',
-      component: () => import(/* webpackChunkName: "login" */ '@/views/login/index.vue'),
+      component: () => import('@/views/login/index.vue'),
       meta: { hidden: true }
     },
     {
       path: '/404',
-      component: () => import(/* webpackChunkName: "404" */ '@/views/404.vue'),
+      component: () => import('@/views/404.vue'),
       meta: { hidden: true }
     },
     {
@@ -78,19 +74,12 @@ export default new Router({
     {
       path: '/callPolice',
       component: Layout,
-      redirect: '/callPolice/callPoliceSet',
+      redirect: '/callPolice/realTimeCallPolice',
       meta: {
         title: '报警管理',
         icon: 'callplace'
       },
       children: [
-        // {
-        //   path: 'callPoliceSet',
-        //   component: () => import('@/views/callPolice/callPoliceSet.vue'),
-        //   meta: {
-        //     title: ' 报警配置',
-        //   }
-        // },
         {
           path: 'realTimeCallPolice',
           component: () => import('@/views/callPolice/realTimeCallPolice.vue'),
@@ -105,14 +94,6 @@ export default new Router({
             title: ' 报警记录',
           }
         }
-        // ,
-        // {
-        //   path: 'storehouseHistoryLog',
-        //   component: () => import('@/views/historyLog/storehouseHistoryLog.vue'),
-        //   meta: {
-        //     title: ' 历史记录',
-        //   }
-        // }
       ]
     },
     {
@@ -130,31 +111,6 @@ export default new Router({
         }
       ]
     },
-    // {
-    //   path: '/historyLog',
-    //   component: Layout,
-    //   redirect: '/historyLog/storehouseCallPoliceLog',
-    //   meta: {
-    //     title: '历史记录',
-    //     icon: 'log'
-    //   },
-    //   children: [
-    //     {
-    //       path: 'storehouseCallPoliceLog',
-    //       component: () => import('@/views/historyLog/storehouseCallPoliceLog.vue'),
-    //       meta: {
-    //         title: ' 仓储报警记录',
-    //       }
-    //     },
-    //     {
-    //       path: 'storehouseHistoryLog',
-    //       component: () => import('@/views/historyLog/storehouseHistoryLog.vue'),
-    //       meta: {
-    //         title: ' 仓储历史记录',
-    //       }
-    //     }
-    //   ]
-    // },
     {
       path: '/admin',
       component: Layout,
@@ -202,9 +158,11 @@ export default new Router({
       ]
     },
     {
-      path: '*',
+      path: '/:pathMatch(.*)*',
       redirect: '/404',
       meta: { hidden: true }
     }
   ]
 })
+
+export default router

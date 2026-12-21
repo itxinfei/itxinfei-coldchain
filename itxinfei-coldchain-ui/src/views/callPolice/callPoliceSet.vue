@@ -13,7 +13,7 @@
         <el-table-column label="人员电话" prop="userphone" align="center" />
         <el-table-column label="监控主机" prop="hostname" align="center" />
         <el-table-column label="操作" prop="" align="center">
-          <template slot-scope="scope">
+          <template #default="scope">
             <span class="action" @click="changeHandel(scope.row)"> 修改 </span>
             <span class="action" @click="delHandel(scope.row.id)"> 删除 </span>
           </template>
@@ -27,9 +27,8 @@
         :total="Number(total)">
       </el-pagination>
     </div>
-    <!--新增 修改 主机 -->
-    <el-dialog class="meterAdd" :title="title" :visible.sync="dialogFormVisible">
-      <el-form :model="formData" :rules="rules" ref="formData" :inline="true"  size="mini">
+    <el-dialog class="meterAdd" :title="title" v-model="dialogFormVisible">
+      <el-form :model="formData" :rules="rules" ref="formDataRef" :inline="true"  size="mini">
         <el-form-item style="display: none;">
           <el-input type="hidden" v-model="formData.hostcode" autocomplete="off"></el-input>
           <el-input type="hidden" v-model="formData.hostname" autocomplete="off"></el-input>
@@ -51,154 +50,151 @@
 
         <el-form-item label="预警主机:" prop="hostid" :label-width="formLabelWidth">
           <el-select v-model="formData.hostid" placeholder="请选择预警的主机">
-            <el-option v-for="item in hostList" :key="item.id" :label="item.hostname" :value="item.id" @click.native="hostChange(item)"></el-option>
+            <el-option v-for="item in hostList" :key="item.id" :label="item.hostname" :value="item.id" @click="hostChange(item)"></el-option>
           </el-select>
         </el-form-item>
       </el-form>
-      <div slot="footer" class="dialog-footer">
+      <template #footer class="dialog-footer">
         <el-button @click="dialogFormVisible = false">取 消</el-button>
-        <el-button type="primary" @click="submitHandle('formData')">保存</el-button>
-      </div>
+        <el-button type="primary" @click="submitHandle">保存</el-button>
+      </template>
     </el-dialog>
-
   </div>
 </template>
 
-<script lang="ts">
-import { Component, Vue } from 'vue-property-decorator'
+<script setup lang="ts">
+import { onMounted, reactive, ref } from 'vue'
+import type { FormInstance } from 'element-plus'
+import { ElMessage, ElMessageBox } from 'element-plus'
 import { getWarningsetList, addWarningset, putWarningset, delWarningset } from '@/api/warning'
 import { getHostList } from '@/api/admin'
 import { IArticleData } from '@/api/types'
-import { Form } from 'element-ui'
 
-@Component({
-  name: 'callPoliceSet'
+const list = ref<IArticleData[]>([])
+const listLoading = ref(true)
+const dialogFormVisible = ref(false)
+const title = ref('新增报警配置人员')
+const total = ref(0)
+const sub = ref('')
+const hostList = ref<IArticleData[]>([])
+const listQuery = reactive({
+  page: 1,
+  pagesize: 10,
+  username: ''
 })
-export default class extends Vue {
-  private list: IArticleData[] = []
-  private listLoading = true
-  private dialogFormVisible = false
-  private title = '新增报警配置人员'
-  private total = 0
-  private sub = ''
-  private hostList = []
-  private listQuery = {
-    page: 1,
-    pagesize: 10,
-    username: ''
-  }
-  private initForm = {
-    username: '',
-    userphone: '',
-    monitorstate: '0',
-    hostid: '',
-    hostcode: '',
-    hostname: ''
-  }
-  private rules = {
-    username: [
-      { required: true, message: '请输入活动名称', trigger: 'blur' }
-    ],
-    userphone: [
-      { required: true, message: '请输入正确的手机号', trigger: 'blur' },
-      { min: 11, max: 11, message: '请输入11位手机号', trigger: 'blur' }
-    ]
-  }
-  private formData = { ...this.initForm }
-  private formLabelWidth = '120px'
+const initForm = {
+  username: '',
+  userphone: '',
+  monitorstate: '0',
+  hostid: '',
+  hostcode: '',
+  hostname: ''
+}
+const rules = {
+  username: [
+    { required: true, message: '请输入活动名称', trigger: 'blur' }
+  ],
+  userphone: [
+    { required: true, message: '请输入正确的手机号', trigger: 'blur' },
+    { min: 11, max: 11, message: '请输入11位手机号', trigger: 'blur' }
+  ]
+}
+const formData = reactive({ ...initForm })
+const formLabelWidth = '120px'
+const formDataRef = ref<FormInstance>()
 
-  created() {
-    this.getList()
-    this.getHostList()
-  }
-  // 列表数据获取
-  private async getList() {
-    this.listLoading = true
-    const { data } = await getWarningsetList(this.listQuery)
-    this.list = data.items
-    this.total = data.total
-    this.listLoading = false
-  }
-  // 获取主机列表
-  private async getHostList() {
-    const { data } = await getHostList(this.listQuery)
-    this.hostList = data.items
-  }
-  //选择主机时，赋值隐藏域
-  private hostChange(data: any) {
-    //console.log(item);
-    this.formData.hostcode = data.hostcode;
-    this.formData.hostname = data.hostname;
-  }
-  // 新增 修改
-  private async changeHandel(row:any) {
-    this.dialogFormVisible = true
-    if (row) {
-      this.title = '修改报警配置人员'
-      this.sub = 'put'
-      this.formData = row
-    } else {
-      this.title = '新增报警配置人员'
-      this.sub = 'add'
-      this.formData = this.initForm
-    }
-  }
+onMounted(() => {
+  getList()
+  getHostList()
+})
 
-  private async submitHandle() {
-    (this.$refs.formData as Form).validate(async(valid) => {
-      if (valid) {
-        if (this.sub === 'add') {
-          const { data } = await addWarningset(this.formData)
-          if (data) {
-            this.$message({
-              type: 'success',
-              message: '添加成功!'
-            })
-            this.getList()
-          }
-        } else {
-          const { data } = await putWarningset(this.formData)
-          if (data) {
-            this.$message({
-              type: 'success',
-              message: '修改成功!'
-            })
-            this.getList()
-          }
+async function getList() {
+  listLoading.value = true
+  const { data } = await getWarningsetList(listQuery)
+  list.value = data.items
+  total.value = data.total
+  listLoading.value = false
+}
+
+async function getHostList() {
+  const { data } = await getHostList(listQuery)
+  hostList.value = data.items
+}
+
+function hostChange(data: IArticleData) {
+  formData.hostcode = data.hostcode
+  formData.hostname = data.hostname
+}
+
+function changeHandel(row?: IArticleData) {
+  dialogFormVisible.value = true
+  if (row) {
+    title.value = '修改报警配置人员'
+    sub.value = 'put'
+    Object.assign(formData, initForm, row)
+  } else {
+    title.value = '新增报警配置人员'
+    sub.value = 'add'
+    Object.assign(formData, initForm)
+  }
+}
+
+async function submitHandle() {
+  await formDataRef.value?.validate(async (valid: boolean) => {
+    if (valid) {
+      if (sub.value === 'add') {
+        const { data } = await addWarningset(formData)
+        if (data) {
+          ElMessage({
+            type: 'success',
+            message: '添加成功!'
+          })
+          getList()
         }
-        this.dialogFormVisible = false
+      } else {
+        const { data } = await putWarningset(formData)
+        if (data) {
+          ElMessage({
+            type: 'success',
+            message: '修改成功!'
+          })
+          getList()
+        }
       }
-    })
-  }
-  // 删除
-  private async delHandel(id:any) {
-    this.$confirm('确定要删除该配置人员？', '提示', {
+      dialogFormVisible.value = false
+    }
+  })
+}
+
+async function delHandel(id: number) {
+  try {
+    await ElMessageBox.confirm('确定要删除该配置人员？', '提示', {
       confirmButtonText: '确定',
       cancelButtonText: '取消',
       type: 'warning'
-    }).then(() => {
-      const res = delWarningset({ id })
-      if (res) {
-        this.$message({
-          type: 'success',
-          message: '删除成功!'
-        })
-        this.getList()
-      }
-    }).catch(() => {
-      this.$message({
-        type: 'info',
-        message: '已取消删除'
+    })
+    const res = delWarningset({ id })
+    if (res) {
+      ElMessage({
+        type: 'success',
+        message: '删除成功!'
       })
+      getList()
+    }
+  } catch {
+    ElMessage({
+      type: 'info',
+      message: '已取消删除'
     })
   }
-  // 分页切换
-  private async handleCurrentChange(page:any) {
-    this.listQuery.page = page
-    this.getList()
-  }
+}
+
+function handleCurrentChange(page: number) {
+  listQuery.page = page
+  getList()
 }
 </script>
+
 <style lang="scss" scoped>
   .el-input{
     width: 200px !important;

@@ -2,47 +2,44 @@
   <div
     :id="id"
     :class="className"
-    :style="{height: height, width: width}"
+    :style="{ height, width }"
   />
 </template>
 
-<script lang="ts">
-import echarts, { EChartOption } from 'echarts'
-import { Component, Prop } from 'vue-property-decorator'
-import { mixins } from 'vue-class-component'
-import ResizeMixin from './mixins/resize'
+<script setup lang="ts">
+import { onBeforeUnmount, onMounted, ref } from 'vue'
+import * as echarts from 'echarts'
+import type { ECharts } from 'echarts'
+import { useChartResize } from './mixins/resize'
 
-@Component({
-  name: 'PieChart'
+const props = withDefaults(defineProps<{
+  className?: string
+  id?: string
+  width?: string
+  height?: string
+}>(), {
+  className: 'chart',
+  id: 'chart',
+  width: '200px',
+  height: '200px'
 })
-export default class extends mixins(ResizeMixin) {
-@Prop({ default: 'chart' }) private className!: string
-@Prop({ default: 'chart' }) private id!: string
-@Prop({ default: '200px' }) private width!: string
-@Prop({ default: '200px' }) private height!: string
 
-mounted() {
-  this.$nextTick(() => {
-    this.initChart()
-  })
-}
+const chart = ref<ECharts | null>(null)
+useChartResize(chart)
 
-beforeDestroy() {
-  if (!this.chart) {
-    return
+function initChart() {
+  const dom = document.getElementById(props.id) as HTMLDivElement
+  if (!dom) return
+  if (chart.value) {
+    chart.value.dispose()
   }
-  this.chart.dispose()
-  this.chart = null
-}
-
-private initChart() {
-  this.chart = echarts.init(document.getElementById(this.id) as HTMLDivElement)
-  this.chart.setOption({
+  chart.value = echarts.init(dom)
+  chart.value.setOption({
     backgroundColor: '#fff',
     title: undefined,
     tooltip: {
       trigger: 'item',
-      formatter: "{a} <br/>{b} : {c} ({d}%)"
+      formatter: '{a} <br/>{b} : {c} ({d}%)'
     },
     legend: {
       orient: 'vertical',
@@ -67,7 +64,6 @@ private initChart() {
         }
       }
     },
-
     series: [
       {
         name: '访问来源',
@@ -84,5 +80,15 @@ private initChart() {
     ]
   })
 }
-}
+
+onMounted(() => {
+  initChart()
+})
+
+onBeforeUnmount(() => {
+  if (chart.value) {
+    chart.value.dispose()
+    chart.value = null
+  }
+})
 </script>

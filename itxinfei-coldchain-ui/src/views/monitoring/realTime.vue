@@ -23,56 +23,49 @@
   </div>
 </template>
 
-<script lang="ts">
-import { Component, Vue } from 'vue-property-decorator'
-import { getStorehouseMonitor, setOperation } from '@/api/monitor'
+<script setup lang="ts">
+import { onMounted, reactive, ref } from 'vue'
 import { getCompanyList } from '@/api/admin'
-import { getTotal, getOperation, getMapData } from '@/api/main'
-import { IListData } from '@/api/types'
+import { getMapData } from '@/api/main'
 import BaiduMap from '@/components/Map/realTimeMap.vue'
 
-@Component({
-  name: 'realTime',
-  components: {
-    BaiduMap
-  }
+const companyId = ref('')
+const act = ref('0')
+const mapData = ref<unknown[]>([])
+const options = ref<{ id: number; company: string }[]>([])
+const listQuery = reactive({
+  companyId: 0,
+  state: 0
 })
-export default class extends Vue {
-  private companyId = ''
-  private act:string = '0'
-  private mapData = []
-  private options = []
-  private listQuery = {
-    companyId: 0,
-    state: 0
+
+onMounted(() => {
+  getList()
+  getCompany()
+})
+
+async function getList() {
+  const { data } = await getMapData(listQuery)
+  mapData.value = data.items
+}
+
+async function getCompany() {
+  const queryData = {
+    page: 1,
+    pagesize: 100
   }
-  created() {
-    this.getList()
-    this.getCompany()
+  const { data } = await getCompanyList(queryData)
+  options.value = data.items
+}
+
+async function seachCondition(st: string, dat: string | number) {
+  if (st === 'com') {
+    listQuery.companyId = Number(companyId.value)
   }
-  private async getList() {
-    const { data } = await getMapData(this.listQuery)
-    //console.log(data)
-    this.mapData = data.items
+  if (st === 'st') {
+    listQuery.state = Number(dat)
+    act.value = String(dat)
   }
-  private async getCompany() {
-    const queryData = {
-      page: 1,
-      pagesize: 100
-    }
-    const { data } = await getCompanyList(queryData)
-    this.options = data.items
-  }
-  private async seachCondition(st:string, dat:number) {
-    if (st === 'com') {
-      this.listQuery.companyId = Number(this.companyId)
-    }
-    if (st === 'st') {
-      this.listQuery.state = dat
-      this.act = String(dat)
-    }
-    this.getList()
-  }
+  getList()
 }
 </script>
 <style lang="scss" scoped>

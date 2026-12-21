@@ -19,7 +19,7 @@
           <!--<i class="icon" v-if="item.meta && item.meta.icon">{{item.meta.icon}}</i>-->
           <span
             v-if="theOnlyOneChild.meta.title"
-            slot="title"
+            #title
           >{{ theOnlyOneChild.meta.title}}</span>
         </el-menu-item>
       </sidebar-item-link>
@@ -29,7 +29,7 @@
       :index="resolvePath(item.path)"
       popper-append-to-body
     >
-      <template slot="title">
+      <template #title>
         <svg-icon
           v-if="item.meta && item.meta.icon"
           :name="item.meta.icon"
@@ -55,65 +55,56 @@
   </div>
 </template>
 
-<script lang="ts">
+<script setup lang="ts">
+import { computed } from 'vue'
 import path from 'path'
-import { Component, Prop, Vue } from 'vue-property-decorator'
-import { Route, RouteConfig } from 'vue-router'
+import type { RouteConfig } from 'vue-router'
 import { isExternal } from '@/utils/validate'
 import SidebarItemLink from './SidebarItemLink.vue'
 
-@Component({
-  // Set 'name' here to prevent uglifyjs from causing recursive component not work
-  // See https://medium.com/haiiro-io/element-component-name-with-vue-class-component-f3b435656561 for detail
-  name: 'SidebarItem',
-  components: {
-    SidebarItemLink
+const props = defineProps<{
+  item: RouteConfig
+  isCollapse: boolean
+  isFirstLevel?: boolean
+  basePath?: string
+}>()
+
+const showingChildNumber = computed(() => {
+  if (props.item.children) {
+    const showingChildren = props.item.children.filter((item) => {
+      if (item.meta && item.meta.hidden) {
+        return false
+      } else {
+        return true
+      }
+    })
+    return showingChildren.length
   }
+  return 0
 })
-export default class extends Vue {
-  @Prop({ required: true }) private item!: RouteConfig
-  @Prop({ default: false }) private isCollapse!: boolean
-  @Prop({ default: true }) private isFirstLevel!: boolean
-  @Prop({ default: '' }) private basePath!: string
 
-  get showingChildNumber() {
-    if (this.item.children) {
-      const showingChildren = this.item.children.filter((item) => {
-        if (item.meta && item.meta.hidden) {
-          return false
-        } else {
-          return true
-        }
-      })
-      return showingChildren.length
-    }
-    return 0
+const theOnlyOneChild = computed<RouteConfig | { path: string } | null>(() => {
+  if (showingChildNumber.value > 1) {
+    return null
   }
-
-  get theOnlyOneChild() {
-    if (this.showingChildNumber > 1) {
-      return null
-    }
-    if (this.item.children) {
-      for (let child of this.item.children) {
-        if (!child.meta || !child.meta.hidden) {
-          return child
-        }
+  if (props.item.children) {
+    for (let child of props.item.children) {
+      if (!child.meta || !child.meta.hidden) {
+        return child
       }
     }
-    // If there is no children, return itself with path removed,
-    // because this.basePath already conatins item's path information
-    return { ...this.item, path: '' }
   }
-  private resolvePath(routePath: string) {
-    if (isExternal(routePath)) {
-      return routePath
-    }
-    if (isExternal(this.basePath)) {
-      return this.basePath
-    }
-    return path.resolve(this.basePath, routePath)
+  return { ...props.item, path: '' }
+})
+
+function resolvePath(routePath: string) {
+  if (isExternal(routePath)) {
+    return routePath
   }
+  if (isExternal(props.basePath || '')) {
+    return props.basePath || ''
+  }
+  return path.resolve(props.basePath || '', routePath)
 }
 </script>
 

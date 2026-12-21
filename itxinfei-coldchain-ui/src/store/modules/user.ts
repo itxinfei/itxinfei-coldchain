@@ -1,95 +1,54 @@
-import { VuexModule, Module, Action, Mutation, getModule } from 'vuex-module-decorators'
-import { login, logout, getUserInfo } from '@/api/users'
+import { ref } from 'vue'
+import { defineStore } from 'pinia'
+import { login as loginApi, logout as logoutApi, getUserInfo as getUserInfoApi } from '@/api/users'
 import { getToken, setToken, removeToken } from '@/utils/cookies'
-import store from '@/store'
 
-export interface IUserState {
-  token: string
-  username: string
-  phone: string
-  fullname: string
-  company: string
-  avatar: string
-  logintime: string
-}
+export const useUserStore = defineStore('user', () => {
+  const token = ref(getToken() || '')
+  const username = ref('')
+  const phone = ref('')
+  const fullname = ref('')
+  const company = ref('')
+  const avatar = ref('')
+  const logintime = ref('')
 
-@Module({ dynamic: true, store, name: 'user' })
-class User extends VuexModule implements IUserState {
-  public token = getToken() || ''
-  public username = ''
-  public phone = ''
-  public fullname = ''
-  public company = ''
-  public avatar = ''
-  public logintime = ''
-
-  @Mutation
-  private SET_TOKEN(token: string) {
-    this.token = token
-  }
-
-  @Mutation
-  private SET_NAME(username: string) {
-    this.username = username
-  }
-
-  @Mutation
-  private SET_AVATAR(avatar: string) {
-    this.avatar = avatar
-  }
-
-  @Mutation
-  private SET_COMPANY(company: string) {
-    this.company = company
-  }
-
-  @Mutation
-  private SET_LOGINTIME(logintime: string) {
-    this.logintime = logintime
-  }
-
-  @Action
-  public async Login(userInfo: { username: string, password: string }) {
-    let { username, password } = userInfo
-    username = username.trim()
-    const { data } = await login({ username, password })
+  async function login(userInfo: { username: string; password: string }) {
+    const u = userInfo.username.trim()
+    const { data } = await loginApi({ username: u, password: userInfo.password })
     setToken(data.token)
-    this.SET_TOKEN(data.token)
+    token.value = data.token
   }
 
-  @Action
-  public ResetToken() {
+  function resetToken() {
     removeToken()
-    this.SET_TOKEN('')
+    token.value = ''
   }
 
-  @Action
-  public async GetUserInfo() {
-    if (this.token === '') {
+  async function getUserInfo() {
+    if (token.value === '') {
       throw Error('GetUserInfo: token is undefined!')
     }
-    const { data } = await getUserInfo({})
+    const { data } = await getUserInfoApi({})
     if (!data) {
       throw Error('Verification failed, please Login again.')
     }
-    const { username, company, phone, fullname, avatar, logintime } = data
-
-    this.SET_COMPANY(company)
-    this.SET_NAME(username)
-    this.SET_AVATAR(avatar)
-    this.SET_LOGINTIME(logintime)
+    company.value = data.company
+    username.value = data.username
+    avatar.value = data.avatar
+    logintime.value = data.logintime
+    phone.value = data.phone
+    fullname.value = data.fullname
   }
 
-  @Action
-  public async LogOut() {
-    if (this.token === '') {
+  async function logout() {
+    if (token.value === '') {
       throw Error('LogOut: token is undefined!')
     }
-    await logout()
+    await logoutApi()
     removeToken()
-    this.SET_TOKEN('')
-    this.SET_NAME('')
+    token.value = ''
+    username.value = ''
   }
-}
 
-export const UserModule = getModule(User)
+  return { token, username, phone, fullname, company, avatar, logintime, login, resetToken, getUserInfo, logout }
+})

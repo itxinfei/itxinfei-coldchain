@@ -56,7 +56,7 @@
           header-align="center"
           align="center"
           label="状态">
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-tag v-if="scope.row.status === 0" size="small">正常</el-tag>
             <el-tag v-else size="small" type="danger">暂停</el-tag>
           </template>
@@ -67,7 +67,7 @@
           align="center"
           width="150"
           label="操作">
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-button type="text" size="small" @click="addOrUpdateHandle(scope.row.jobId)">修改</el-button>
             <el-button type="text" size="small" @click="deleteHandle(scope.row.jobId)">删除</el-button>
             <el-button type="text" size="small" @click="pauseHandle(scope.row.jobId)">暂停</el-button>
@@ -85,211 +85,193 @@
       </el-pagination>
     </div>
 
-    <!-- 弹窗, 新增 / 修改 -->
-    <add-or-update v-if="addOrUpdateVisible" ref="addOrUpdate" @refreshDataList="getDataList"></add-or-update>
-    <!-- 弹窗, 日志列表 -->
-    <log v-if="logVisible" ref="log"></log>
+    <AddOrUpdate v-if="addOrUpdateVisible" ref="addOrUpdateRef" @refreshDataList="getDataList" />
+    <Log v-if="logVisible" ref="logRef" />
   </div>
 </template>
 
-<script>
-  import AddOrUpdate from './schedule-add-or-update'
-  import Log from './schedule-log'
-  import { getJobList, getJob, saveJob, updateJob, deleteJob, runJob, pauseJob, resumeJob, jobLogList, jobLog } from '@/api/admin'
+<script setup lang="ts">
+import { onMounted, reactive, ref } from 'vue'
+import { ElMessage, ElMessageBox } from 'element-plus'
+import AddOrUpdate from './schedule-add-or-update.vue'
+import Log from './schedule-log.vue'
+import { getJobList, deleteJob, runJob, pauseJob, resumeJob } from '@/api/admin'
 
-  export default {
-    data () {
-      return {
-        dataForm: {
-          beanName: ''
-        },
-        dataList: [],
-        pageIndex: 1,
-        pageSize: 10,
-        totalPage: 0,
-        dataListLoading: false,
-        dataListSelections: [],
-        addOrUpdateVisible: false,
-        logVisible: false,
-        listQuery: {
-          beanName: '',
-          page: 1,
-          pagesize: 10
+const dataForm = reactive({
+  beanName: ''
+})
+const dataList = ref<unknown[]>([])
+const pageIndex = ref(1)
+const pageSize = ref(10)
+const totalPage = ref(0)
+const dataListLoading = ref(false)
+const dataListSelections = ref<{ jobId: number }[]>([])
+const addOrUpdateVisible = ref(false)
+const logVisible = ref(false)
+const addOrUpdateRef = ref()
+const logRef = ref()
+const listQuery = reactive({
+  beanName: '',
+  page: 1,
+  pagesize: 10
+})
+
+function getDataList() {
+  dataListLoading.value = true
+  getJobList({
+    page: pageIndex.value,
+    limit: pageSize.value,
+    beanName: dataForm.beanName
+  }).then((res) => {
+    const data = res.data
+    if (data) {
+      if (data.code === 0) {
+        dataList.value = data.page.list
+        totalPage.value = data.page.totalCount
+      } else {
+        dataList.value = []
+        totalPage.value = 0
+      }
+      dataListLoading.value = false
+    }
+  }).catch(() => {})
+}
+
+function sizeChangeHandle(val: number) {
+  pageSize.value = val
+  pageIndex.value = 1
+  getDataList()
+}
+
+function currentChangeHandle(val: number) {
+  pageIndex.value = val
+  getDataList()
+}
+
+function selectionChangeHandle(val: { jobId: number }[]) {
+  dataListSelections.value = val
+}
+
+function addOrUpdateHandle(id?: number) {
+  addOrUpdateVisible.value = true
+  if (id !== undefined) {
+    listQuery.beanName = ''
+  }
+  setTimeout(() => {
+    addOrUpdateRef.value?.init(id ?? 0)
+  })
+}
+
+function deleteHandle(id?: number) {
+  const ids = id ? [id] : dataListSelections.value.map((item) => item.jobId)
+  ElMessageBox.confirm(`确定对[id=${ids.join(',')}]进行[${id ? '删除' : '批量删除'}]操作?`, '提示', {
+    confirmButtonText: '确定',
+    cancelButtonText: '取消',
+    type: 'warning'
+  }).then(() => {
+    deleteJob(ids).then((res) => {
+      if (res) {
+        if (res.data.code === 0) {
+          ElMessage({
+            message: '操作成功',
+            type: 'success',
+            duration: 1500,
+            onClose: () => {
+              getDataList()
+            }
+          })
+        } else {
+          ElMessage.error(res.msg)
         }
       }
-    },
-    components: {
-      AddOrUpdate,
-      Log
-    },
-    created () {
-      this.getDataList()
-    },
-    methods: {
-      // 获取数据列表
-      getDataList () {
-        this.dataListLoading = true
+    })
+  }).catch(() => {})
+}
 
-        getJobList({
-          'page': this.pageIndex,
-          'limit': this.pageSize,
-          'beanName': this.dataForm.beanName
-        }).then((res) => {
-          var data = res.data
-          if(data){
-            if (data.code === 0) {
-              // console.log(data.page.list)
-              // console.log(data.page.totalCount)
-              this.dataList = data.page.list
-              this.totalPage = data.page.totalCount
-            } else {
-              this.dataList = []
-              this.totalPage = 0
-            }
-            this.dataListLoading = false
+function pauseHandle(id?: number) {
+  const ids = id ? [id] : dataListSelections.value.map((item) => item.jobId)
+  ElMessageBox.confirm(`确定对[id=${ids.join(',')}]进行[${id ? '暂停' : '批量暂停'}]操作?`, '提示', {
+    confirmButtonText: '确定',
+    cancelButtonText: '取消',
+    type: 'warning'
+  }).then(() => {
+    pauseJob(ids).then((res) => {
+      if (res.data.code === 0) {
+        ElMessage({
+          message: '操作成功',
+          type: 'success',
+          duration: 1500,
+          onClose: () => {
+            getDataList()
           }
-        }).catch(() => {})
-
-      },
-      // 每页数
-      sizeChangeHandle (val) {
-        this.pageSize = val
-        this.pageIndex = 1
-        this.getDataList()
-      },
-      // 当前页
-      currentChangeHandle (val) {
-        this.pageIndex = val
-        this.getDataList()
-      },
-      // 多选
-      selectionChangeHandle (val) {
-        this.dataListSelections = val
-      },
-      // 新增 / 修改
-      addOrUpdateHandle (id) {
-        this.addOrUpdateVisible = true
-        this.$nextTick(() => {
-          this.$refs.addOrUpdate.init(id)
         })
-      },
-      // 删除
-      deleteHandle (id) {
-        var ids = id ? [id] : this.dataListSelections.map(item => {
-          return item.jobId
-        })
-        this.$confirm(`确定对[id=${ids.join(',')}]进行[${id ? '删除' : '批量删除'}]操作?`, '提示', {
-          confirmButtonText: '确定',
-          cancelButtonText: '取消',
-          type: 'warning'
-        }).then(() => {
-          deleteJob(ids).then((res) => {
-            if(res){
-              if(res.data.code === 0){
-                this.$message({
-                  message: '操作成功',
-                  type: 'success',
-                  duration: 1500,
-                  onClose: () => {
-                    this.getDataList()
-                  }
-                })
-              }else {
-                this.$message.error(res.msg)
-              }
-            }
-          })
-        }).catch(() => {})
-      },
-      // 暂停
-      pauseHandle (id) {
-        var ids = id ? [id] : this.dataListSelections.map(item => {
-          return item.jobId
-        })
-        this.$confirm(`确定对[id=${ids.join(',')}]进行[${id ? '暂停' : '批量暂停'}]操作?`, '提示', {
-          confirmButtonText: '确定',
-          cancelButtonText: '取消',
-          type: 'warning'
-        }).then(() => {
-          pauseJob(ids).then(res => {
-            if (res.data.code === 0) {
-              this.$message({
-                message: '操作成功',
-                type: 'success',
-                duration: 1500,
-                onClose: () => {
-                  this.getDataList()
-                }
-              })
-            } else {
-              this.$message.error(res.data.msg)
-            }
-          })
-        }).catch(() => {})
-      },
-      // 恢复
-      resumeHandle (id) {
-        var ids = id ? [id] : this.dataListSelections.map(item => {
-          return item.jobId
-        })
-        this.$confirm(`确定对[id=${ids.join(',')}]进行[${id ? '恢复' : '批量恢复'}]操作?`, '提示', {
-          confirmButtonText: '确定',
-          cancelButtonText: '取消',
-          type: 'warning'
-        }).then(() => {
-          resumeJob(ids).then(res => {
-            if (res.data.code === 0) {
-              this.$message({
-                message: '操作成功',
-                type: 'success',
-                duration: 1500,
-                onClose: () => {
-                  this.getDataList()
-                }
-              })
-            } else {
-              this.$message.error(res.msg)
-            }
-          })
-        }).catch(() => {})
-      },
-      // 立即执行
-      runHandle (id) {
-        var ids = id ? [id] : this.dataListSelections.map(item => {
-          return item.jobId
-        })
-        this.$confirm(`确定对[id=${ids.join(',')}]进行[${id ? '立即执行' : '批量立即执行'}]操作?`, '提示', {
-          confirmButtonText: '确定',
-          cancelButtonText: '取消',
-          type: 'warning'
-        }).then(() => {
-          runJob(ids).then( res => {
-            if (res.data.code === 0) {
-              this.$message({
-                message: '操作成功',
-                type: 'success',
-                duration: 1500,
-                onClose: () => {
-                  this.getDataList()
-                }
-              })
-            } else {
-              this.$message.error(res.data.msg)
-            }
-          })
-
-        }).catch(() => {})
-      },
-      // 日志列表
-      logHandle () {
-        this.logVisible = true
-        this.$nextTick(() => {
-          this.$refs.log.init()
-        })
+      } else {
+        ElMessage.error(res.data.msg)
       }
-    }
-  }
+    })
+  }).catch(() => {})
+}
+
+function resumeHandle(id?: number) {
+  const ids = id ? [id] : dataListSelections.value.map((item) => item.jobId)
+  ElMessageBox.confirm(`确定对[id=${ids.join(',')}]进行[${id ? '恢复' : '批量恢复'}]操作?`, '提示', {
+    confirmButtonText: '确定',
+    cancelButtonText: '取消',
+    type: 'warning'
+  }).then(() => {
+    resumeJob(ids).then((res) => {
+      if (res.data.code === 0) {
+        ElMessage({
+          message: '操作成功',
+          type: 'success',
+          duration: 1500,
+          onClose: () => {
+            getDataList()
+          }
+        })
+      } else {
+        ElMessage.error(res.msg)
+      }
+    })
+  }).catch(() => {})
+}
+
+function runHandle(id?: number) {
+  const ids = id ? [id] : dataListSelections.value.map((item) => item.jobId)
+  ElMessageBox.confirm(`确定对[id=${ids.join(',')}]进行[${id ? '立即执行' : '批量立即执行'}]操作?`, '提示', {
+    confirmButtonText: '确定',
+    cancelButtonText: '取消',
+    type: 'warning'
+  }).then(() => {
+    runJob(ids).then((res) => {
+      if (res.data.code === 0) {
+        ElMessage({
+          message: '操作成功',
+          type: 'success',
+          duration: 1500,
+          onClose: () => {
+            getDataList()
+          }
+        })
+      } else {
+        ElMessage.error(res.data.msg)
+      }
+    })
+  }).catch(() => {})
+}
+
+function logHandle() {
+  logVisible.value = true
+  setTimeout(() => {
+    logRef.value?.init()
+  })
+}
+
+onMounted(() => {
+  getDataList()
+})
 </script>
+
 <style lang="scss" scoped>
   .app-container{
     border-top: solid 1px #6fa5e7;

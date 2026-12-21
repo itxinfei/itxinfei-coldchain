@@ -1,55 +1,46 @@
-import { Component, Vue, Watch } from 'vue-property-decorator'
-import { AppModule, DeviceType } from '@/store/modules/app'
+import { watch, onMounted, onBeforeUnmount } from 'vue'
+import { useRoute } from 'vue-router'
+import { useAppStore, DeviceType } from '@/store/modules/app'
 
 const WIDTH = 992 // refer to Bootstrap's responsive design
 
-@Component({
-  name: 'ResizeMixin'
-})
-export default class extends Vue {
-  get device() {
-    return AppModule.device
-  }
+export function useResize() {
+  const appStore = useAppStore()
+  const route = useRoute()
 
-  get sidebar() {
-    return AppModule.sidebar
-  }
-
-  @Watch('$route')
-  private onRouteChange() {
-    if (this.device === DeviceType.Mobile && this.sidebar.opened) {
-      AppModule.CloseSideBar(false)
-    }
-  }
-
-  beforeMount() {
-    window.addEventListener('resize', this.resizeHandler)
-  }
-
-  mounted() {
-    const isMobile = this.isMobile()
-    if (isMobile) {
-      AppModule.ToggleDevice(DeviceType.Mobile)
-      AppModule.CloseSideBar(true)
-    }
-  }
-
-  beforeDestroy() {
-    window.removeEventListener('resize', this.resizeHandler)
-  }
-
-  private isMobile() {
+  function isMobile() {
     const rect = document.body.getBoundingClientRect()
     return rect.width - 1 < WIDTH
   }
 
-  private resizeHandler() {
+  function resizeHandler() {
     if (!document.hidden) {
-      const isMobile = this.isMobile()
-      AppModule.ToggleDevice(isMobile ? DeviceType.Mobile : DeviceType.Desktop)
-      if (isMobile) {
-        AppModule.CloseSideBar(true)
+      const mobile = isMobile()
+      appStore.toggleDevice(mobile ? DeviceType.Mobile : DeviceType.Desktop)
+      if (mobile) {
+        appStore.closeSidebar(true)
       }
     }
   }
+
+  onMounted(() => {
+    window.addEventListener('resize', resizeHandler)
+    if (isMobile()) {
+      appStore.toggleDevice(DeviceType.Mobile)
+      appStore.closeSidebar(true)
+    }
+  })
+
+  onBeforeUnmount(() => {
+    window.removeEventListener('resize', resizeHandler)
+  })
+
+  watch(
+    () => route.path,
+    () => {
+      if (appStore.device === DeviceType.Mobile && appStore.sidebar.opened) {
+        appStore.closeSidebar(false)
+      }
+    }
+  )
 }

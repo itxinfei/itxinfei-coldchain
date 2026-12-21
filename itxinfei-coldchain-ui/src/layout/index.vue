@@ -16,34 +16,25 @@
   </div>
 </template>
 
-<script lang="ts">
-import { Component } from 'vue-property-decorator'
-import { mixins } from 'vue-class-component'
-import { DeviceType, AppModule } from '@/store/modules/app'
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useAppStore, DeviceType } from '@/store/modules/app'
 import { AppMain, Navbar, Sidebar } from './components'
-import ResizeMixin from './mixin/resize'
+import { useResize } from './mixin/resize'
 
-@Component({
-  name: 'Layout',
-  components: {
-    AppMain,
-    Navbar,
-    Sidebar
-  }
-})
-export default class extends mixins(ResizeMixin) {
-  get classObj() {
-    return {
-      hideSidebar: !this.sidebar.opened,
-      openSidebar: this.sidebar.opened,
-      withoutAnimation: this.sidebar.withoutAnimation,
-      mobile: this.device === DeviceType.Mobile
-    }
-  }
+useResize()
 
-  private handleClickOutside() {
-    AppModule.CloseSideBar(false)
-  }
+const appStore = useAppStore()
+
+const classObj = computed(() => ({
+  hideSidebar: !appStore.sidebar.opened,
+  openSidebar: appStore.sidebar.opened,
+  withoutAnimation: appStore.sidebar.withoutAnimation,
+  mobile: appStore.device === DeviceType.Mobile
+}))
+
+function handleClickOutside() {
+  appStore.closeSidebar(false)
 }
 </script>
 

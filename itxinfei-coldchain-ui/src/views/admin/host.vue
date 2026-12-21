@@ -9,20 +9,20 @@
     </div>
     <div class="content">
       <el-table v-loading="listLoading" :data="list" element-loading-text="Loading" style="width: 100%">
-        <el-table-column align="center" label="序号" width="50" >
-          <template slot-scope="scope"> {{ scope.$index+1 }} </template>
+        <el-table-column align="center" label="序号" width="50">
+          <template #default="scope"> {{ scope.$index + 1 }} </template>
         </el-table-column>
         <el-table-column label="主机编号" prop="hostcode" />
         <el-table-column label="主机名称" prop="hostname" />
         <el-table-column label="所属仓库" prop="housename" />
-        <el-table-column label="状态" prop="hoststatus" >
-          <template slot-scope="scope"> {{ scope.row.hoststatus == 1 ? '正常': scope.row.hoststatus == 0 ? '停用' : '--'}} </template>
+        <el-table-column label="状态" prop="hoststatus">
+          <template #default="scope"> {{ scope.row.hoststatus == 1 ? '正常' : scope.row.hoststatus == 0 ? '停用' : '--' }} </template>
         </el-table-column>
         <el-table-column label="设备型号" prop="hostmodel" />
         <el-table-column label="sim卡号" prop="simcode" />
         <el-table-column label="操作" prop="" align="center" width="210">
-          <template slot-scope="scope">
-            <span class="action"><router-link :to="{path: '/admin/meter'}">仪表管理</router-link></span>
+          <template #default="scope">
+            <span class="action"><router-link :to="{ path: '/admin/meter' }">仪表管理</router-link></span>
             <span class="action" @click="changeHandel(scope.row)"> 修改 </span>
             <span class="action" @click="stopHandel(scope.row)"> 停用 </span>
             <span class="action" @click="delHandel(scope.row.id)"> 删除 </span>
@@ -38,9 +38,8 @@
         :total="Number(total)">
       </el-pagination>
     </div>
-    <!--新增 修改 主机 -->
-    <el-dialog class="meterAdd" :title="title" :visible.sync="dialogFormVisible">
-      <el-form :model="form" :rules="rules" ref="form" :inline="true"  size="mini">
+    <el-dialog class="meterAdd" :title="title" v-model="dialogFormVisible">
+      <el-form :model="form" :rules="rules" ref="formRef" :inline="true"  size="mini">
         <el-form-item style="display: none;">
           <el-input type="hidden" v-model="form.housecode" autocomplete="off"></el-input>
           <el-input type="hidden" v-model="form.housename" autocomplete="off"></el-input>
@@ -55,7 +54,7 @@
 
         <el-form-item label="所属仓库" prop="houseid" size="mini" :label-width="formLabelWidth">
           <el-select v-model="form.houseid" placeholder="请选择库房">
-            <el-option v-for="item in storehouseList" :key="item.id" :label="item.housename" :value="item.id" @click.native="houseChange(item)"></el-option>
+            <el-option v-for="item in storehouseList" :key="item.id" :label="item.housename" :value="item.id" @click="houseChange(item)"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item label="主机状态" prop="hoststatus" :label-width="formLabelWidth">
@@ -72,198 +71,196 @@
           <el-input v-model="form.simcode" autocomplete="off" placeholder="请输入sim卡号"></el-input>
         </el-form-item>
       </el-form>
-      <div slot="footer" class="dialog-footer">
+      <template #footer class="dialog-footer">
         <el-button size="mini" @click="dialogFormVisible = false">取 消</el-button>
         <el-button size="mini" type="primary" @click="submitHandle">保存</el-button>
-      </div>
+      </template>
     </el-dialog>
-
   </div>
 </template>
 
-<script lang="ts">
-import { Component, Vue } from 'vue-property-decorator'
+<script setup lang="ts">
+import { onMounted, reactive, ref } from 'vue'
+import type { FormInstance } from 'element-plus'
+import { ElMessage, ElMessageBox } from 'element-plus'
 import { getHostList, addHost, putHost, delHost, stopHost, restartHost, getStorehouseList } from '@/api/admin'
 import { IArticleData } from '@/api/types'
-import { Form } from 'element-ui'
 
-@Component({
-  name: 'host'
+const list = ref<IArticleData[]>([])
+const listLoading = ref(true)
+const dialogFormVisible = ref(false)
+const title = ref('新增主机')
+const total = ref(0)
+const sub = ref('')
+const storehouseList = ref<IArticleData[]>([])
+const listQuery = reactive({
+  page: 1,
+  pagesize: 10,
+  housename: ''
 })
-export default class extends Vue {
-  private list: IArticleData[] = []
-  private listLoading = true
-  private dialogFormVisible = false
-  private title = '新增主机'
-  private total = 0
-  private sub = ''
-  private storehouseList =[]
-  private listQuery = {
-    page: 1,
-    pagesize: 10,
-    housename: ''
-  }
-  private initForm = {
-    hostcode: '',
-    hostname: '',
-    houseid: '',
-    housecode: '',
-    housename: '',
-    hoststatus: '1',
-    hostmodel: '',
-    simcode: ''
-  }
-  private form = { ...this.initForm }
-  private formLabelWidth = '120px'
-  private rules = {
-    hostcode: [
-      { required: true, message: '请输入主机编号', trigger: 'blur' }
-    ],
-    hostname: [
-      { required: true, message: '请输入主机名称', trigger: 'blur' }
-    ],
-    houseid: [
-      { required: true, message: '请输入所属仓库id', trigger: 'blur' }
-    ]
-  }
-  created() {
-    this.getList()
-    this.getStorehouseList()
-  }
-  // 列表数据获取
-  private async getList() {
-    this.listLoading = true
-    const { data } = await getHostList(this.listQuery)
-    this.list = data.items
-    this.total = data.total
-    this.listLoading = false
-  }
-  // 获取库房列表
-  private async getStorehouseList() {
-    const { data } = await getStorehouseList(this.listQuery)
-    // console.log(data.items)
-    this.storehouseList = data.items
-  }
-  //选择仓库时，赋值隐藏域
-  private houseChange(data: any) {
-    //console.log(item);
-    this.form.housecode = data.housecode;
-    this.form.housename = data.housename;
-  }
+const initForm = {
+  hostcode: '',
+  hostname: '',
+  houseid: '',
+  housecode: '',
+  housename: '',
+  hoststatus: '1',
+  hostmodel: '',
+  simcode: ''
+}
+const form = reactive({ ...initForm })
+const formLabelWidth = '120px'
+const rules = {
+  hostcode: [
+    { required: true, message: '请输入主机编号', trigger: 'blur' }
+  ],
+  hostname: [
+    { required: true, message: '请输入主机名称', trigger: 'blur' }
+  ],
+  houseid: [
+    { required: true, message: '请输入所属仓库id', trigger: 'blur' }
+  ]
+}
+const formRef = ref<FormInstance>()
 
-  // 新增 修改
-  private async changeHandel(row:any) {
-    this.dialogFormVisible = true
-    if (row) {
-      this.title = '修改主机'
-      this.sub = 'put'
-      this.form = row
-      console.log(row)
-    } else {
-      this.title = '新增主机'
-      this.sub = 'add'
-      this.form = this.initForm
-    }
-  }
-  private async submitHandle() {
-    (this.$refs.form as Form).validate(async(valid) => {
-      if (valid) {
-        if (this.sub === 'add') {
-          const res = await addHost(this.form)
-          if (res.status === 200) {
-            this.$message({
-              type: 'success',
-              message: '添加成功!'
-            })
-            this.getList()
-          }
-        } else {
-          const res = await putHost(this.form)
-          if (res.status === 200) {
-            this.$message({
-              type: 'success',
-              message: '修改成功!'
-            })
-            this.getList()
-          }
-        }
-        this.dialogFormVisible = false
-      }
-    })
-  }
-  // 停用主机
-  private async stopHandel(id:any) {
-    this.$confirm('确定要停用该主机？', '提示', {
-      confirmButtonText: '确定',
-      cancelButtonText: '取消',
-      type: 'warning'
-    }).then(() => {
-      const res = stopHost({ id })
-      if (res) {
-        this.getList()
-        this.$message({
-          type: 'success',
-          message: '主机已停用!'
-        })
-      }
-    }).catch(() => {
-      this.$message({
-        type: 'info',
-        message: '主机停用失败'
-      })
-    })
-  }
-  // 重启主机
-  private async restartHandel(id:any) {
-    this.$confirm('确定要重启该主机？', '提示', {
-      confirmButtonText: '确定',
-      cancelButtonText: '取消',
-      type: 'warning'
-    }).then(() => {
-      const res = restartHost({ id })
-      if (res) {
-        this.getList()
-        this.$message({
-          type: 'success',
-          message: '主机重启中...!'
-        })
-      }
-    }).catch(() => {
-      this.$message({
-        type: 'info',
-        message: '主机重启失败！'
-      })
-    })
-  }
-  // 删除
-  private async delHandel(id:any) {
-    this.$confirm('确定要删除该主机？', '提示', {
-      confirmButtonText: '确定',
-      cancelButtonText: '取消',
-      type: 'warning'
-    }).then(() => {
-      const res = delHost({ id })
-      if (res) {
-        this.$message({
-          type: 'success',
-          message: '删除成功!'
-        })
-        this.getList()
-      }
-    }).catch(() => {
-      this.$message({
-        type: 'info',
-        message: '已取消删除'
-      })
-    })
-  }
-  // 分页切换
-  private async handleCurrentChange(page:any) {
-    this.listQuery.page = page
-    this.getList()
+onMounted(() => {
+  getList()
+  getStorehouseList()
+})
+
+async function getList() {
+  listLoading.value = true
+  const { data } = await getHostList(listQuery)
+  list.value = data.items
+  total.value = data.total
+  listLoading.value = false
+}
+
+async function getStorehouseList() {
+  const { data } = await getStorehouseList(listQuery)
+  storehouseList.value = data.items
+}
+
+function houseChange(data: IArticleData) {
+  form.housecode = data.housecode
+  form.housename = data.housename
+}
+
+function changeHandel(row?: IArticleData) {
+  dialogFormVisible.value = true
+  if (row) {
+    title.value = '修改主机'
+    sub.value = 'put'
+    Object.assign(form, initForm, row)
+  } else {
+    title.value = '新增主机'
+    sub.value = 'add'
+    Object.assign(form, initForm)
   }
 }
+
+async function submitHandle() {
+  await formRef.value?.validate(async (valid: boolean) => {
+    if (valid) {
+      if (sub.value === 'add') {
+        const res = await addHost(form)
+        if (res.status === 200) {
+          ElMessage({
+            type: 'success',
+            message: '添加成功!'
+          })
+          getList()
+        }
+      } else {
+        const res = await putHost(form)
+        if (res.status === 200) {
+          ElMessage({
+            type: 'success',
+            message: '修改成功!'
+          })
+          getList()
+        }
+      }
+      dialogFormVisible.value = false
+    }
+  })
+}
+
+async function stopHandel(row: IArticleData) {
+  try {
+    await ElMessageBox.confirm('确定要停用该主机？', '提示', {
+      confirmButtonText: '确定',
+      cancelButtonText: '取消',
+      type: 'warning'
+    })
+    const res = stopHost({ id: row.id })
+    if (res) {
+      getList()
+      ElMessage({
+        type: 'success',
+        message: '主机已停用!'
+      })
+    }
+  } catch {
+    ElMessage({
+      type: 'info',
+      message: '主机停用失败'
+    })
+  }
+}
+
+async function restartHandel(id: number) {
+  try {
+    await ElMessageBox.confirm('确定要重启该主机？', '提示', {
+      confirmButtonText: '确定',
+      cancelButtonText: '取消',
+      type: 'warning'
+    })
+    const res = restartHost({ id })
+    if (res) {
+      getList()
+      ElMessage({
+        type: 'success',
+        message: '主机重启中...!'
+      })
+    }
+  } catch {
+    ElMessage({
+      type: 'info',
+      message: '主机重启失败！'
+    })
+  }
+}
+
+async function delHandel(id: number) {
+  try {
+    await ElMessageBox.confirm('确定要删除该主机？', '提示', {
+      confirmButtonText: '确定',
+      cancelButtonText: '取消',
+      type: 'warning'
+    })
+    const res = delHost({ id })
+    if (res) {
+      ElMessage({
+        type: 'success',
+        message: '删除成功!'
+      })
+      getList()
+    }
+  } catch {
+    ElMessage({
+      type: 'info',
+      message: '已取消删除'
+    })
+  }
+}
+
+function handleCurrentChange(page: number) {
+  listQuery.page = page
+  getList()
+}
 </script>
+
 <style lang="scss">
   .meterAdd .el-form-item--mini .el-form-item__content{
     width: 150px !important;
