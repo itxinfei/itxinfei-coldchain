@@ -5,12 +5,12 @@
     <parent>
         <groupId>com.itxinfei</groupId>
         <artifactId>itxinfei-coldchain</artifactId>
-        <version>1.0-SNAPSHOT</version>
+        <version>1.0</version>
     </parent>
 
     <groupId>com.itxinfei</groupId>
     <artifactId>itxinfei-coldchain-admin</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    <version>1.0</version>
     <name>cold-admin</name>
     <description>cold-admin</description>
 
@@ -26,7 +26,7 @@
         <dependency>
             <groupId>com.itxinfei</groupId>
             <artifactId>itxinfei-coldchain-common</artifactId>
-            <version>1.0-SNAPSHOT</version>
+            <version>1.0</version>
         </dependency>
         <!-- Nacos 注册中心（Spring Cloud Alibaba，版本由根 pom 的 SCA BOM 管理） -->
         <dependency>
