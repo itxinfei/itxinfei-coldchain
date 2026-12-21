@@ -17,7 +17,8 @@
 		<java.version>25</java.version>
 		<lombok.version>1.18.48</lombok.version>
 		<mybatisplus.version>3.5.18.1</mybatisplus.version>
-		<fastjson.version>1.2.47</fastjson.version>
+		<!-- 与 common 对齐：com.alibaba:fastjson 2.0.x 即 fastjson2 兼容线 -->
+		<fastjson.version>2.0.66</fastjson.version>
 	</properties>
 
 	<dependencies>
