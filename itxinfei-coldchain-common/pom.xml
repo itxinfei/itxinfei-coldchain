@@ -14,7 +14,6 @@
 
     <properties>
         <shiro.version>2.2.1</shiro.version>
-        <commons.lang.version>2.6</commons.lang.version>
         <commons.io.version>2.22.0</commons.io.version>
         <mybatisplus.version>3.5.18.1</mybatisplus.version>
         <lombok.version>1.18.48</lombok.version>
