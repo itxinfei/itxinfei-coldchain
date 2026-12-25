@@ -17,7 +17,7 @@
         <commons.io.version>2.22.0</commons.io.version>
         <mybatisplus.version>3.5.18.1</mybatisplus.version>
         <lombok.version>1.18.48</lombok.version>
-        <joda.time.version>2.9.9</joda.time.version>
+        <joda.time.version>2.15.2</joda.time.version>
         <qcloud.cos.version>4.4</qcloud.cos.version>
         <fastjson.version>2.0.66</fastjson.version>
         
