@@ -9,10 +9,10 @@
 
 <p align="center">
   <b>GitHub Pages</b>　
-  <a href="https://itxinfei.github.io/itxinfei-coldchain/"><b>🌐 官网</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-coldchain/demo/admin/"><b>🖥 运营后台演示</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-coldchain/demo/mobile/"><b>📱 司机端演示</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-coldchain/demo/screen/"><b>📺 温控大屏演示</b></a>
+  <a href="https://itxinfei-coldchain.pages.dev/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei-coldchain.pages.dev/demo/admin/"><b>🖥 运营后台演示</b></a> ·
+  <a href="https://itxinfei-coldchain.pages.dev/demo/mobile/"><b>📱 司机端演示</b></a> ·
+  <a href="https://itxinfei-coldchain.pages.dev/demo/screen/"><b>📺 温控大屏演示</b></a>
 </p>
 
 <p align="center">
