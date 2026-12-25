@@ -18,7 +18,7 @@
         <mybatisplus.version>3.5.18.1</mybatisplus.version>
         <lombok.version>1.18.48</lombok.version>
         <joda.time.version>2.9.9</joda.time.version>
-        <qcloud.cos.version>4.4</qcloud.cos.version>
+        <qcloud.cos.version>5.6.283.2</qcloud.cos.version>
         <fastjson.version>2.0.66</fastjson.version>
         
         <druid.version>1.2.28</druid.version>
