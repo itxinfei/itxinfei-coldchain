@@ -17,7 +17,7 @@
     <description>心飞冷链</description>
     <properties>
         <java.version>25</java.version>
-        <spring-cloud.version>2025.1.5</spring-cloud.version>
+        <spring-cloud.version>2026.0.1</spring-cloud.version>
         <!-- Spring Cloud Alibaba（Nacos 注册中心，替代已移除的 Netflix Eureka；与 logistics 等仓同版） -->
         <spring-cloud-alibaba.version>2025.1.0.0</spring-cloud-alibaba.version>
             <rabbit-amqp-client.version>5.39.0</rabbit-amqp-client.version>
