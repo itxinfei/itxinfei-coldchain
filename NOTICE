@@ -1,0 +1,15 @@
+心飞冷链（itxinfei-coldchain）
+Copyright 2026 itxinfei
+
+本产品依据 Apache License 2.0 授权，许可证全文见仓库根目录 LICENSE 文件。
+
+许可边界（子目录）：
+
+- itxinfei-coldchain-ui/ 另行适用其随附的 LICENSE（MIT License，Copyright (c) 2018 Chong Guo）。该子目录内代码的原始著作权归原作者所有，本仓根 LICENSE 不覆盖、也不构成对其再许可。
+
+上游来源：
+
+- vue-element-admin（MIT，Copyright (c) 2018 Chong Guo）：冷链后台前端基座，该 UI 子目录即其衍生。
+- 传智 / 黑马（itheima）课程体系项目：后端首提交包名 com.itheima，代码血统源自该课程项目，原始项目名称与许可待核实。
+
+本 NOTICE 仅出于归属声明目的而提供，不替代、也不修改任何第三方的许可条款。
