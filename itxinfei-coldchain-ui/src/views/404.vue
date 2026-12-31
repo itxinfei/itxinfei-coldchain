@@ -27,14 +27,7 @@
         <div class="text-404__oops">
           OOPS!
         </div>
-        <div class="text-404__info">
-          All rights reserved
-          <a
-            style="color:#20a0ff"
-            href="https://wallstreetcn.com"
-            target="_blank"
-          >wallstreetcn</a>
-        </div>
+        <div class="text-404__info">页面不存在或已被移除，请检查地址后重试。</div>
         <div class="text-404__headline">
           {{ message }}
         </div>
