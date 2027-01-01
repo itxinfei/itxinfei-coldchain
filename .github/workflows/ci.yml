@@ -20,3 +20,6 @@ jobs:
           cache: maven
       - name: 编译全模块（跳过测试）
         run: mvn -B -DskipTests compile
+      # 各模块上下文冒烟测试已标 @Disabled（需中间件环境，不参与门禁）；本步用于拦截测试源码编译错误及后续新增用例回归。
+      - name: 单元测试门禁
+        run: mvn -B test

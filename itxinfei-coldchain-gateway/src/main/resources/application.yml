@@ -17,33 +17,35 @@ spring:
       discovery:
         server-addr: 192.168.20.88:8848
     gateway:
-      discovery:
-        locator:
-          enabled: true
-      routes:
-        - id: cold-user-router
-          uri: lb://cold-user
-          predicates:
-            - Path=/cold/sys/user/**
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: true
+          routes:
+            - id: cold-user-router
+              uri: lb://cold-user
+              predicates:
+                - Path=/cold/sys/user/**
 
-        - id: cold-admin-router
-          uri: lb://cold-admin
-          predicates:
-            - Path=/cold/admin/**
+            - id: cold-admin-router
+              uri: lb://cold-admin
+              predicates:
+                - Path=/cold/admin/**
 
-        - id: cold-monitor-router
-          uri: lb://cold-monitor
-          predicates:
-            - Path=/cold/device/monitor/**
+            - id: cold-monitor-router
+              uri: lb://cold-monitor
+              predicates:
+                - Path=/cold/device/monitor/**
 
-        - id: cold-jobs-router
-          uri: lb://cold-jobs
-          predicates:
-            - Path=/cold/system/schedule/**
+            - id: cold-jobs-router
+              uri: lb://cold-jobs
+              predicates:
+                - Path=/cold/system/schedule/**
 
-        - id: cold-druid-router
-          uri: lb://cold-druid
-          predicates:
-            - Path=/cold/apache-druid/query/**
+            - id: cold-druid-router
+              uri: lb://cold-druid
+              predicates:
+                - Path=/cold/apache-druid/query/**
 
 

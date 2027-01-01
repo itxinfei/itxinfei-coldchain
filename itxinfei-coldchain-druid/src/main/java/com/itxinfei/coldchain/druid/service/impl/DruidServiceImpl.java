@@ -10,7 +10,7 @@ import java.sql.*;
 import java.util.*;
 
 /**
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Service("druidService")
 public class DruidServiceImpl implements DruidService 
